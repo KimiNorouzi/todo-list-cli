@@ -1,0 +1,101 @@
+@startuml domain-model
+!include style.iuml
+skinparam nodesep 30
+skinparam ranksep 45
+
+class User <<entity>> {
+  - id : long
+  - username : Username
+  - passwordHash : PasswordHash
+  + User(id : long, username : Username, passwordHash : PasswordHash)
+  + getId() : long
+  + getUsername() : Username
+  + getPasswordHash() : PasswordHash
+}
+class TodoList <<entity>> {
+  - id : long
+  - ownerId : long
+  - name : ListName
+  + TodoList(id : long, ownerId : long, name : ListName)
+  + getId() : long
+  + getOwnerId() : long
+  + getName() : ListName
+  + isOwnedBy(userId : long) : boolean
+}
+class Task <<entity>> {
+  - id : long
+  - listId : long
+  - title : TaskTitle
+  - priority : Priority
+  - deadline : Deadline [0..1]
+  - status : TaskStatus
+  + Task(id : long, listId : long, title : TaskTitle, priority : Priority, deadline : Deadline)
+  + edit(newTitle : TaskTitle, newPriority : Priority, newDeadline : Deadline) : void
+  + requireEditable() : void
+  + changeStatus(newStatus : TaskStatus) : void
+  + isPending() : boolean
+  + isOverdue(today : LocalDate) : boolean
+  + getId() : long
+  + getListId() : long
+  + getTitle() : TaskTitle
+  + getPriority() : Priority
+  + getDeadline() : Optional<Deadline>
+  + getStatus() : TaskStatus
+}
+class Username <<value object>> {
+  - value : String
+  + Username(value : String)
+  + value() : String
+}
+class RawPassword <<value object>> {
+  + {static} MIN_LENGTH : int = 8
+  - value : String
+  + RawPassword(value : String)
+  + value() : String
+}
+class PasswordHash <<value object>> {
+  - value : String
+  + PasswordHash(value : String)
+  + value() : String
+}
+class ListName <<value object>> {
+  + {static} MAX_LENGTH : int = 40
+  - value : String
+  + ListName(value : String)
+  + value() : String
+}
+class TaskTitle <<value object>> {
+  + {static} MAX_LENGTH : int = 80
+  - value : String
+  + TaskTitle(value : String)
+  + value() : String
+}
+class Deadline <<value object>> {
+  - date : LocalDate
+  + {static} of(date : LocalDate, today : LocalDate) : Deadline
+  + date() : LocalDate
+  + hasPassed(today : LocalDate) : boolean
+}
+enum Priority <<enumeration>> {
+  LOW
+  MEDIUM
+  HIGH
+  + label() : String
+}
+enum TaskStatus <<enumeration>> {
+  PENDING
+  DONE
+  + label() : String
+}
+
+User "1  owner" -- "0..*  lists" TodoList : owns >
+TodoList "1  list" -- "0..*  tasks" Task : contains >
+User *-- "1" Username
+User *-- "1" PasswordHash
+TodoList *-- "1" ListName
+Task *-- "1" TaskTitle
+Task *-- "0..1" Deadline
+Task --> "1" Priority
+Task --> "1" TaskStatus
+RawPassword .right.> PasswordHash : hashed to
+@enduml

@@ -1,0 +1,60 @@
+@startuml object-snapshot
+!include style.iuml
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam object {
+  BackgroundColor white
+  HeaderBackgroundColor #EEF4FC
+  BorderColor #1E2846
+}
+object "<u>session : Session</u>" as session
+object "<u>kimia : User</u>" as kimia {
+  id = 1
+  username = "kimia"
+  passwordHash = [hash]
+}
+object "<u>sara : User</u>" as sara {
+  id = 2
+  username = "sara"
+  passwordHash = [hash]
+}
+object "<u>university : TodoList</u>" as university {
+  id = 1
+  ownerId = 1
+  name = "University"
+}
+object "<u>home : TodoList</u>" as home {
+  id = 2
+  ownerId = 1
+  name = "Home"
+}
+object "<u>saraUniversity : TodoList</u>" as saraUniversity {
+  id = 3
+  ownerId = 2
+  name = "University"
+}
+object "<u>report : Task</u>" as report {
+  id = 1
+  listId = 1
+  title = "Finish the report"
+  priority = HIGH
+  deadline = 2027-01-09
+  status = PENDING
+}
+object "<u>chapter : Task</u>" as chapter {
+  id = 2
+  listId = 1
+  title = "Read chapter 7"
+  priority = MEDIUM
+  deadline = null
+  status = DONE
+}
+session -- kimia : current user
+kimia -- university : owns
+kimia -- home : owns
+sara -- saraUniversity : owns
+university -- report : contains
+university -- chapter : contains
+note right of report : Today is 2027-01-10:\nthis task is overdue.
+note bottom of home : No tasks: the only list of\nkimia that can be deleted.
+@enduml

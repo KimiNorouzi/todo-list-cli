@@ -24,6 +24,20 @@ public final class Task {
         this.status = TaskStatus.PENDING;
     }
 
+    private Task(Task other) {
+        this.id = other.id;
+        this.listId = other.listId;
+        this.title = other.title;
+        this.priority = other.priority;
+        this.deadline = other.deadline;
+        this.status = other.status;
+    }
+
+    /** An independent copy, so that storage never shares a mutable object with its callers. */
+    public Task copy() {
+        return new Task(this);
+    }
+
     /** Replaces the editable values together. A done task is left untouched. */
     public void edit(TaskTitle newTitle, Priority newPriority, Deadline newDeadline) {
         requireEditable();

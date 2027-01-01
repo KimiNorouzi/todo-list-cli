@@ -1,0 +1,36 @@
+@startuml class-exceptions
+!include style.iuml
+skinparam nodesep 30
+skinparam ranksep 45
+class RuntimeException
+package "com.todolist.model" {
+  class DomainException {
+    + DomainException(message : String)
+  }
+}
+package "com.todolist.service" {
+  class NotFoundException {
+    + NotFoundException()
+  }
+  class NotLoggedInException {
+    + NotLoggedInException()
+  }
+}
+package "com.todolist.repository" {
+  class DataAccessException {
+    + DataAccessException(message : String, cause : Throwable)
+  }
+}
+package "com.todolist.cli" {
+  class InputException {
+    ~ InputException(message : String)
+  }
+  class EndOfInputException
+}
+RuntimeException <|-- DomainException
+DomainException <|-- NotFoundException
+DomainException <|-- NotLoggedInException
+RuntimeException <|-- DataAccessException
+RuntimeException <|-- InputException
+RuntimeException <|-- EndOfInputException
+@enduml

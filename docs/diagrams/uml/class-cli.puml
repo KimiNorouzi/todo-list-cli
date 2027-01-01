@@ -1,0 +1,104 @@
+@startuml class-cli
+!include style.iuml
+skinparam nodesep 25
+skinparam ranksep 45
+package "com.todolist.app" {
+class Main {
+  + {static} main(args : String[]) : void
+  + {static} run(in : BufferedReader, out : PrintStream, clock : Clock) : void
+}
+}
+package "com.todolist.cli" {
+class TodoCli {
+  - console : Console
+  - authService : AuthService
+  - guestMenu : Menu
+  - userMenu : Menu
+  - running : boolean
+  + TodoCli(console, authService, account, lists, tasks)
+  + start() : void
+}
+class Menu {
+  - console : Console
+  - options : List<MenuOption>
+  ~ show(title : String) : void
+}
+class MenuOption <<record>> {
+  - key : String
+  - label : String
+  - action : Runnable
+}
+class AccountCli {
+  - console : Console
+  - authService : AuthService
+  ~ register() : void
+  ~ login() : void
+  ~ logout() : void
+}
+class ListCli {
+  - console : Console
+  - listService : TodoListService
+  ~ create() : void
+  ~ showAll() : void
+  ~ delete() : void
+}
+class TaskCli {
+  - console : Console
+  - taskService : TaskService
+  - overdueTaskService : OverdueTaskService
+  ~ add() : void
+  ~ showList() : void
+  ~ edit() : void
+  ~ changeStatus() : void
+  ~ delete() : void
+  ~ showOverdue() : void
+}
+class Console {
+  - in : BufferedReader
+  - out : PrintStream
+  ~ println(text : String) : void
+  ~ ask(prompt : String) : String
+  ~ askId(prompt : String) : long
+  ~ {static} parseDate(text : String) : LocalDate
+  ~ {static} parseChoice(text : String, options : List<T>) : T
+}
+}
+package "com.todolist.service" {
+class AuthService
+class TodoListService
+class TaskService
+class OverdueTaskService
+class ListSummary <<record>> {
+  - id : long
+  - name : ListName
+  - pendingTasks : long
+}
+class OverdueTask <<record>> {
+  - task : Task
+  - listName : ListName
+}
+class TaskEdit <<record>> {
+  - title : String [0..1]
+  - priority : Priority [0..1]
+  - deadline : DeadlineChange
+}
+}
+Main ..> TodoCli : creates and starts
+TodoCli *-- "2" Menu
+Menu *-- "1..*" MenuOption
+TodoCli ..> AccountCli : binds options to
+TodoCli ..> ListCli : binds options to
+TodoCli ..> TaskCli : binds options to
+TodoCli --> AuthService
+Menu --> Console
+AccountCli --> Console
+ListCli --> Console
+TaskCli --> Console
+AccountCli --> AuthService
+ListCli --> TodoListService
+TaskCli --> TaskService
+TaskCli --> OverdueTaskService
+TodoListService ..> ListSummary : returns
+OverdueTaskService ..> OverdueTask : returns
+TaskService ..> TaskEdit : receives
+@enduml

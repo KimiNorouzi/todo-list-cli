@@ -4,70 +4,54 @@ import com.todolist.model.DomainException;
 import com.todolist.model.ListName;
 import com.todolist.model.Task;
 import com.todolist.model.TodoList;
+import com.todolist.repository.TaskRepository;
+import com.todolist.repository.TodoListRepository;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
-/** Creating, showing and deleting lists. */
-public class TodoListService {
+/** Stories 4 to 6: creating, showing and deleting lists. */
+public final class TodoListService {
 
-    private final Map<Long, TodoList> lists;
-    private final Map<Long, Task> tasks;
-    private final UserService userService;
-    private long nextId = 1;
+    private final TodoListRepository lists;
+    private final TaskRepository tasks;
+    private final CurrentUser currentUser;
+    private final OwnershipGuard guard;
 
-    public TodoListService(Map<Long, TodoList> lists, Map<Long, Task> tasks, UserService userService) {
+    public TodoListService(TodoListRepository lists, TaskRepository tasks,
+                           CurrentUser currentUser, OwnershipGuard guard) {
         this.lists = lists;
         this.tasks = tasks;
-        this.userService = userService;
+        this.currentUser = currentUser;
+        this.guard = guard;
     }
 
     public TodoList create(String name) {
-        long userId = userService.requireUserId();
+        long userId = currentUser.requireId();
         ListName listName = new ListName(name);
-        for (TodoList list : lists.values()) {
-            if (list.isOwnedBy(userId) && list.getName().equals(listName)) {
-                throw new DomainException("You already have a list with this name.");
-            }
+        if (lists.findByOwnerId(userId).stream().anyMatch(list -> list.getName().equals(listName))) {
+            throw new DomainException("You already have a list with this name.");
         }
-        TodoList list = new TodoList(nextId++, userId, listName);
-        lists.put(list.getId(), list);
+        TodoList list = new TodoList(lists.nextId(), userId, listName);
+        lists.save(list);
         return list;
     }
 
-    public List<TodoList> getLists() {
-        long userId = userService.requireUserId();
-        List<TodoList> result = new ArrayList<>();
-        for (TodoList list : lists.values()) {
-            if (list.isOwnedBy(userId)) {
-                result.add(list);
-            }
-        }
-        return result;
-    }
-
-    public long countPending(long listId) {
-        long count = 0;
-        for (Task task : tasks.values()) {
-            if (task.getListId() == listId && task.isPending()) {
-                count++;
-            }
-        }
-        return count;
+    /** The remaining count is calculated on every call, so it can never be out of date. */
+    public List<ListSummary> getSummaries() {
+        return lists.findByOwnerId(currentUser.requireId()).stream()
+                .map(list -> new ListSummary(list.getId(), list.getName(), countPending(list.getId())))
+                .toList();
     }
 
     public void delete(long listId) {
-        long userId = userService.requireUserId();
-        TodoList list = lists.get(listId);
-        if (list == null || !list.isOwnedBy(userId)) {
-            throw new DomainException("Item not found.");
+        guard.requireList(listId);
+        if (!tasks.findByListId(listId).isEmpty()) {
+            throw new DomainException("Only an empty list can be deleted. This list still has tasks.");
         }
-        for (Task task : tasks.values()) {
-            if (task.getListId() == listId) {
-                throw new DomainException("Only an empty list can be deleted. This list still has tasks.");
-            }
-        }
-        lists.remove(listId);
+        lists.deleteById(listId);
+    }
+
+    private long countPending(long listId) {
+        return tasks.findByListId(listId).stream().filter(Task::isPending).count();
     }
 }

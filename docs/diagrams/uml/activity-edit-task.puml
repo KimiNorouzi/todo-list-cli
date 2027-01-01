@@ -1,0 +1,58 @@
+@startuml activity-edit-task
+!include style.iuml
+skinparam RoundCorner 22
+skinparam activity {
+  BackgroundColor white
+  BorderColor #1E2846
+  DiamondBackgroundColor #EEF4FC
+  DiamondBorderColor #1E2846
+}
+skinparam swimlaneBorderColor #9AA8B4
+|cli|
+|service|
+|model|
+|repository|
+|cli|
+start
+:Read task id, title,
+priority and deadline;
+if () then ([shape not valid])
+  :Show input error;
+else ([shape valid])
+  |service|
+  :Find the task and
+  check its owner;
+  if () then ([missing or foreign])
+    |cli|
+    :Show "Item not found.";
+  else ([own task])
+    |model|
+    :Check that the
+    task is pending;
+    if () then ([done])
+      |cli|
+      :Show "Only a pending
+      task can be edited.";
+    else ([pending])
+      |model|
+      :Build the new title, priority and deadline
+      (left-out values stay as they are);
+      if () then ([a value breaks a rule])
+        |cli|
+        :Show the broken rule;
+      else ([all values valid])
+        |model|
+        :Replace the three
+        values together;
+        |repository|
+        :Save the task;
+        |cli|
+        :Show the updated task;
+      endif
+    endif
+  endif
+endif
+|cli|
+:Return to the menu;
+stop
+@enduml

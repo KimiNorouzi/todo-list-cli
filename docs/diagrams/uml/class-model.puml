@@ -1,0 +1,101 @@
+@startuml class-model
+!include style.iuml
+skinparam nodesep 25
+skinparam ranksep 40
+package "com.todolist.model" {
+class User <<entity>> {
+  - id : long
+  - username : Username
+  - passwordHash : PasswordHash
+  + getId() : long
+  + getUsername() : Username
+  + getPasswordHash() : PasswordHash
+}
+class TodoList <<entity>> {
+  - id : long
+  - ownerId : long
+  - name : ListName
+  + getId() : long
+  + getOwnerId() : long
+  + getName() : ListName
+  + isOwnedBy(userId : long) : boolean
+}
+class Task <<entity>> {
+  - id : long
+  - listId : long
+  - title : TaskTitle
+  - priority : Priority
+  - deadline : Deadline [0..1]
+  - status : TaskStatus
+  + copy() : Task
+  + edit(newTitle : TaskTitle, newPriority : Priority, newDeadline : Deadline) : void
+  + requireEditable() : void
+  + changeStatus(newStatus : TaskStatus) : void
+  + isPending() : boolean
+  + isOverdue(today : LocalDate) : boolean
+  + getId() : long
+  + getListId() : long
+  + getTitle() : TaskTitle
+  + getPriority() : Priority
+  + getDeadline() : Optional<Deadline>
+  + getStatus() : TaskStatus
+}
+class Username <<record>> {
+  - value : String
+}
+class RawPassword <<record>> {
+  + {static} MIN_LENGTH : int = 8
+  - value : String
+}
+class PasswordHash <<record>> {
+  - value : String
+}
+class ListName <<record>> {
+  + {static} MAX_LENGTH : int = 40
+  - value : String
+}
+class TaskTitle <<record>> {
+  + {static} MAX_LENGTH : int = 80
+  - value : String
+}
+class Deadline {
+  - date : LocalDate
+  + {static} of(date : LocalDate, today : LocalDate) : Deadline
+  + date() : LocalDate
+  + hasPassed(today : LocalDate) : boolean
+}
+interface DeadlineChange <<interface>> {
+  + applyTo(current : Deadline, today : LocalDate) : Deadline
+  + {static} keep() : DeadlineChange
+  + {static} remove() : DeadlineChange
+  + {static} setTo(date : LocalDate) : DeadlineChange
+}
+class TextRules {
+  ~ {static} requireLength(raw : String, max : int, label : String) : String
+}
+enum Priority <<enumeration>> {
+  LOW
+  MEDIUM
+  HIGH
+  + label() : String
+}
+enum TaskStatus <<enumeration>> {
+  PENDING
+  DONE
+  + label() : String
+}
+}
+
+User "1  owner" -- "0..*  lists" TodoList : owns >
+TodoList "1  list" -- "0..*  tasks" Task : contains >
+User *-- "1" Username
+User *-- "1" PasswordHash
+TodoList *-- "1" ListName
+Task *-- "1" TaskTitle
+Task *-- "0..1" Deadline
+Task --> "1" Priority
+Task --> "1" TaskStatus
+DeadlineChange ..> Deadline
+ListName ..> TextRules
+TaskTitle ..> TextRules
+@enduml

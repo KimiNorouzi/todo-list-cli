@@ -1,0 +1,55 @@
+@startuml class-services-account
+!include style.iuml
+skinparam nodesep 40
+skinparam ranksep 55
+package "com.todolist.service" {
+class AuthService {
+  - users : UserRepository
+  - hasher : PasswordHasher
+  - session : Session
+  + AuthService(users : UserRepository, hasher : PasswordHasher, session : Session)
+  + register(username : String, password : String) : User
+  + login(username : String, password : String) : User
+  + logout() : void
+  + currentUser() : Optional<User>
+}
+interface CurrentUser <<interface>> {
+  + requireId() : long
+}
+class Session {
+  - user : User [0..1]
+  + open(signedInUser : User) : void
+  + close() : void
+  + user() : Optional<User>
+  + requireId() : long
+}
+interface PasswordHasher <<interface>> {
+  + hash(password : RawPassword) : PasswordHash
+  + matches(typedPassword : String, hash : PasswordHash) : boolean
+}
+}
+package "com.todolist.repository" {
+interface UserRepository <<interface>> {
+  + nextId() : long
+  + save(user : User) : void
+  + findByUsername(username : Username) : Optional<User>
+}
+}
+package "com.todolist.repository.memory" {
+class InMemoryUserRepository {
+  - users : Map<Long, User>
+  - lastId : long
+}
+}
+package "com.todolist.security" {
+class Pbkdf2PasswordHasher {
+  - random : SecureRandom
+}
+}
+AuthService --> Session
+AuthService --> PasswordHasher
+AuthService --> UserRepository
+Session .up.|> CurrentUser
+PasswordHasher <|.. Pbkdf2PasswordHasher
+UserRepository <|.. InMemoryUserRepository
+@enduml

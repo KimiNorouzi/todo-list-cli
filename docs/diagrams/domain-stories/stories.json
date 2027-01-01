@@ -30,5 +30,42 @@
   {"title":"Alternative 3A: A guest tries to use lists or tasks","note":"Applies to every operation of stories 4 to 12.","sentences":[
    ["Guest","requests","list|lists and tasks","from","App"],
    ["App","denies","lock|access","to","list|lists and tasks"],
-   ["App","offers","menu|registration and login","to","Guest"]]}]
+   ["App","offers","menu|registration and login","to","Guest"]]}],
+ "story-04-create-list": [
+  {"title":"Story 4: Create a list","sentences":[
+   ["User","enters","tag|list name","into","App"],
+   ["App","compares","tag|list name","with","lists|user's other lists"],
+   ["App","adds","list|new empty list","to","lists|user's lists"],
+   ["App","shows","msg|“List #1 created: University”","to","User"]]},
+  {"title":"Alternative 4A: The user already has a list with this name","note":"Another user may use the same name.","sentences":[
+   ["User","enters","tag|name of an existing list","into","App"],
+   ["App","finds","tag|same name","among","lists|user's lists"],
+   ["App","shows","msg|“You already have a list with this name.”","to","User"]]},
+  {"title":"Alternative 4B: The name is empty or too long","sentences":[
+   ["User","enters","tag|list name with 41 characters","into","App"],
+   ["App","rejects","tag|long list name"],
+   ["App","shows","msg|“List name must be between 1 and 40 characters.”","to","User"]]}],
+ "story-05-show-lists": [
+  {"title":"Story 5: View the lists","note":"An empty list is shown with the number 0.","sentences":[
+   ["User","opens","menu|list overview","in","App"],
+   ["App","counts","todo|pending tasks","in","lists|each of the user's lists"],
+   ["App","shows","lists|id, name and pending count of each list","to","User"]]},
+  {"title":"Alternative 5A: The user has no lists","sentences":[
+   ["User","opens","menu|list overview","in","App"],
+   ["App","shows","msg|“You have no lists yet.”","to","User"]]}],
+ "story-06-delete-list": [
+  {"title":"Story 6: Delete an empty list","sentences":[
+   ["User","selects","list|empty list","in","App"],
+   ["App","checks","list|selected list","for","todo|tasks"],
+   ["App","removes","list|empty list","from","lists|user's lists"],
+   ["App","shows","msg|“List #1 deleted.”","to","User"]]},
+  {"title":"Alternative 6A: The list still contains a task","note":"A single done task is enough to keep the list.","sentences":[
+   ["User","selects","list|list with one done task","in","App"],
+   ["App","finds","task|done task","in","list|selected list"],
+   ["App","shows","msg|“Only an empty list can be deleted.”","to","User"]]}],
+ "shared-not-found": [
+  {"title":"Shared alternative: The list or task is not available to the user","note":"Stories 6 to 11. Nothing changes.","sentences":[
+   ["User","enters","tag|id of a missing or another user's item","into","App"],
+   ["App","searches for","tag|id","among","lists|user's lists and tasks"],
+   ["App","shows","msg|“Item not found.”","to","User"]]}]
 }

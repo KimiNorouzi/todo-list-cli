@@ -1,0 +1,29 @@
+1
+kimia
+password1
+2
+kimia
+password1
+# no lists
+2
+1
+Home
+1
+Work
+# an empty list shows zero
+2
+4
+2
+Report
+3
+
+4
+2
+Call Ali
+1
+
+7
+1
+2
+2
+0

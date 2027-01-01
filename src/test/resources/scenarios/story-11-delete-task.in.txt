@@ -1,0 +1,39 @@
+1
+kimia
+password1
+2
+kimia
+password1
+1
+Work
+4
+1
+Report
+2
+
+4
+1
+Old note
+1
+
+# cancel, then confirm
+8
+1
+n
+5
+1
+8
+1
+y
+# a done task may also be deleted
+7
+2
+2
+8
+2
+YES
+5
+1
+8
+1
+0

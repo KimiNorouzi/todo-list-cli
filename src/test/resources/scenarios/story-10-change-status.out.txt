@@ -1,0 +1,216 @@
+=== To-Do List ===
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: kimia
+Password (at least 8 characters): password1
+Account created for kimia. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: kimia
+Password: password1
+Welcome, kimia!
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: Work
+List #1 created: Work
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: Report
+Priority (1-Low, 2-Medium, 3-High): 2
+Deadline (yyyy-MM-dd, empty for none): 
+Task #1 added: Report
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+#1 | Work | remaining tasks: 1
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 2
+Task #1 is now Done.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+#1 | Work | remaining tasks: 0
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 2
+Error: Task is already Done.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 1
+Task #1 is now Pending.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+#1 | Work | remaining tasks: 1
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 1
+Error: Task is already Pending.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 5
+Error: Please choose one of the listed numbers.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 8
+New status (1-Pending, 2-Done): 2
+Error: Item not found.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 0
+Goodbye!

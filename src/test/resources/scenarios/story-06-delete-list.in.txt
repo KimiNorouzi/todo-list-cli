@@ -1,0 +1,38 @@
+1
+kimia
+password1
+2
+kimia
+password1
+1
+Home
+1
+Work
+3
+1
+2
+# a done task still blocks deletion
+4
+2
+Report
+2
+
+7
+1
+2
+3
+2
+2
+# after deleting the task the list is empty
+8
+1
+y
+3
+2
+2
+# unknown id and text instead of a number
+3
+99
+3
+abc
+0

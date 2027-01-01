@@ -1,0 +1,24 @@
+# Build output
+/target/
+/out/
+*.class
+*.jar
+
+# LaTeX output
+/docs/report/main.pdf
+*.aux
+*.log
+*.out
+*.toc
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

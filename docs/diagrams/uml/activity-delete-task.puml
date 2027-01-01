@@ -1,0 +1,48 @@
+@startuml activity-delete-task
+!include style.iuml
+skinparam RoundCorner 22
+skinparam activity {
+  BackgroundColor white
+  BorderColor #1E2846
+  DiamondBackgroundColor #EEF4FC
+  DiamondBorderColor #1E2846
+}
+skinparam swimlaneBorderColor #9AA8B4
+|user|
+start
+:Choose "Delete task"
+and type the id;
+|cli|
+if () then ([not a number])
+  :Show input error;
+else ([number])
+  |service|
+  :Find the task and
+  check its owner;
+  if () then ([missing or foreign])
+    |cli|
+    :Show "Item not found.";
+  else ([own task])
+    |cli|
+    :Ask for confirmation
+    with the title of the task;
+    |user|
+    :Answer;
+    |cli|
+    if () then ([y or yes])
+      |service|
+      :Check the owner again;
+      |repository|
+      :Remove the task;
+      |cli|
+      :Show "deleted";
+    else ([anything else])
+      |cli|
+      :Show "cancelled";
+    endif
+  endif
+endif
+|cli|
+:Return to the menu;
+stop
+@enduml

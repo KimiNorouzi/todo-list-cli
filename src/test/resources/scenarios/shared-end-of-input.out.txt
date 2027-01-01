@@ -1,0 +1,35 @@
+=== To-Do List ===
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: kimia
+Password (at least 8 characters): password1
+Account created for kimia. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: kimia
+Password: password1
+Welcome, kimia!
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: 
+Goodbye!

@@ -1,0 +1,23 @@
+# unknown user
+2
+kimia
+password1
+1
+kimia
+password1
+# wrong password, empty name, different letter case
+2
+kimia
+wrong-pass
+2
+
+password1
+2
+kimia
+Password1
+# spaces around the name are ignored
+2
+ kimia 
+password1
+2
+0

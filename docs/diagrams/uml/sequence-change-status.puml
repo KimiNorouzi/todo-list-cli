@@ -1,0 +1,49 @@
+@startuml sequence-change-status
+!include style.iuml
+skinparam sequence {
+  LifeLineBorderColor #1E2846
+  LifeLineBackgroundColor #EEF4FC
+  ParticipantBackgroundColor #EEF4FC
+  ParticipantBorderColor #1E2846
+  ActorBorderColor #008080
+  GroupBorderColor #9AA8B4
+}
+skinparam ParticipantPadding 12
+actor "User" as user
+participant "<u>taskCli : TaskCli</u>" as cli
+participant "<u>taskService : TaskService</u>" as service
+participant "<u>guard : OwnershipGuard</u>" as guard
+participant "<u>tasks : TaskRepository</u>" as repo
+participant "<u>lists : TodoListRepository</u>" as lists
+participant "<u>task : Task</u>" as task
+
+user -> cli ++ : task id, new status
+cli -> service ++ : changeStatus(taskId, DONE)
+note over service, guard : The login check, CurrentUser.requireId(), is left out.
+service -> guard ++ : requireTask(taskId)
+guard -> repo ++ : findById(taskId)
+repo --> guard -- : Optional<Task>
+opt task was found
+  guard -> lists ++ : findById(task.listId)
+  lists --> guard -- : Optional<TodoList>
+end
+alt task is missing or its list belongs to someone else
+  guard --> service : throws NotFoundException
+  service --> cli : throws NotFoundException
+  cli --> user : "Error: Item not found."
+else own task
+  guard --> service -- : task (independent copy)
+  service -> task ++ : changeStatus(DONE)
+  alt status is the same as before
+    task --> service : throws DomainException
+    service --> cli : throws DomainException
+    cli --> user : "Error: Task is already Done."
+  else status is different
+    task --> service -- : status changed
+    service -> repo ++ : save(task)
+    repo --> service --
+    service --> cli -- : task
+    cli --> user -- : "Task #1 is now Done."
+  end
+end
+@enduml

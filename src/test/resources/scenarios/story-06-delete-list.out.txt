@@ -1,0 +1,244 @@
+=== To-Do List ===
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: kimia
+Password (at least 8 characters): password1
+Account created for kimia. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: kimia
+Password: password1
+Welcome, kimia!
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: Home
+List #1 created: Home
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: Work
+List #2 created: Work
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 3
+List id: 1
+List #1 deleted.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+#2 | Work | remaining tasks: 0
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 2
+Title: Report
+Priority (1-Low, 2-Medium, 3-High): 2
+Deadline (yyyy-MM-dd, empty for none): 
+Task #1 added: Report
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 2
+Task #1 is now Done.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 3
+List id: 2
+Error: Only an empty list can be deleted. This list still has tasks.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+#2 | Work | remaining tasks: 0
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 8
+Task id: 1
+Delete task #1 "Report"? (y/n): y
+Task #1 deleted.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 3
+List id: 2
+List #2 deleted.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+You have no lists yet.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 3
+List id: 99
+Error: Item not found.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 3
+List id: abc
+Error: Please enter a valid number.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 0
+Goodbye!

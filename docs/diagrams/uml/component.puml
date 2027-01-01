@@ -1,0 +1,52 @@
+@startuml component
+!include style.iuml
+left to right direction
+skinparam componentStyle uml2
+skinparam nodesep 30
+skinparam ranksep 55
+skinparam component {
+  BackgroundColor white
+  BorderColor #1E2846
+}
+skinparam interface {
+  BackgroundColor white
+  BorderColor #008080
+}
+component "app" as app <<component>>
+component "cli" as cli <<component>>
+component "service" as service <<component>>
+component "repository.memory" as memory <<component>>
+component "security" as security <<component>>
+component "model" as model <<component>>
+
+interface "AuthService" as i1
+interface "TodoListService" as i2
+interface "TaskService" as i3
+interface "OverdueTaskService" as i4
+interface "UserRepository" as r1
+interface "TodoListRepository" as r2
+interface "TaskRepository" as r3
+interface "PasswordHasher" as h
+
+app ..> cli : creates
+cli --( i1
+cli --( i2
+cli --( i3
+cli --( i4
+i1 -- service
+i2 -- service
+i3 -- service
+i4 -- service
+service --( r1
+service --( r2
+service --( r3
+service --( h
+r1 -- memory
+r2 -- memory
+r3 -- memory
+h -- security
+memory ..> model : <<use>>
+security ..> model : <<use>>
+note bottom of app : Also creates service,\nrepository.memory and\nsecurity, and connects\nthem at start-up.
+note bottom of model : cli and service\nuse it as well.
+@enduml

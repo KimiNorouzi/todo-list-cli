@@ -1,0 +1,178 @@
+=== To-Do List ===
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: kimia
+Password (at least 8 characters): password1
+Account created for kimia. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: kimia
+Password: password1
+Welcome, kimia!
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name:   University  
+List #1 created: University
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: University
+Error: You already have a list with this name.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name:     
+Error: List name must be between 1 and 40 characters.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+List #2 created: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+Error: List name must be between 1 and 40 characters.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 10
+You are logged out.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: sara
+Password (at least 8 characters): password2
+Account created for sara. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: sara
+Password: password2
+Welcome, sara!
+
+--- Menu (sara) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: University
+List #3 created: University
+
+--- Menu (sara) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 2
+#3 | University | remaining tasks: 0
+
+--- Menu (sara) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 0
+Goodbye!

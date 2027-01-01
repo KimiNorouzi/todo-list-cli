@@ -1,0 +1,134 @@
+{
+ "story-01-register": [
+  {"title":"Story 1: Register","sentences":[
+   ["Guest","enters","key|username and password","into","App"],
+   ["App","checks","tag|username","against","cards|registered accounts"],
+   ["App","creates","card|user account","with","lock|hashed password"],
+   ["App","shows","msg|“Account created for kimia.”","to","Guest"]]},
+  {"title":"Alternative 1A: The username is already taken","note":"No account is created.","sentences":[
+   ["Guest","enters","key|username and password","into","App"],
+   ["App","finds","tag|same username","among","cards|registered accounts"],
+   ["App","shows","msg|“This username is already taken.”","to","Guest"]]},
+  {"title":"Alternative 1B: The password is too short","note":"An empty username or password is rejected in the same way.","sentences":[
+   ["Guest","enters","key|username and 7-character password","into","App"],
+   ["App","rejects","key|short password"],
+   ["App","shows","msg|“Password must be at least 8 characters.”","to","Guest"]]}],
+ "story-02-login": [
+  {"title":"Story 2: Log in","note":"The guest continues as a signed-in user.","sentences":[
+   ["Guest","enters","key|username and password","into","App"],
+   ["App","compares","key|username and password","with","card|user account"],
+   ["App","opens","menu|user menu","for","Guest"]]},
+  {"title":"Alternative 2A: The username or password is wrong","note":"The person remains a guest.","sentences":[
+   ["Guest","enters","key|username and wrong password","into","App"],
+   ["App","compares","key|username and password","with","card|user account"],
+   ["App","shows","msg|“Invalid username or password.”","to","Guest"]]}],
+ "story-03-logout": [
+  {"title":"Story 3: Log out","note":"Lists and tasks are kept for the next login.","sentences":[
+   ["User","logs out of","card|user account","in","App"],
+   ["App","closes","lock|access","to","list|lists and tasks"],
+   ["App","opens","menu|guest menu","for","User"]]},
+  {"title":"Alternative 3A: A guest tries to use lists or tasks","note":"Applies to every operation of stories 4 to 12.","sentences":[
+   ["Guest","requests","list|lists and tasks","from","App"],
+   ["App","denies","lock|access","to","list|lists and tasks"],
+   ["App","offers","menu|registration and login","to","Guest"]]}],
+ "story-04-create-list": [
+  {"title":"Story 4: Create a list","sentences":[
+   ["User","enters","tag|list name","into","App"],
+   ["App","compares","tag|list name","with","lists|user's other lists"],
+   ["App","adds","list|new empty list","to","lists|user's lists"],
+   ["App","shows","msg|“List #1 created: University”","to","User"]]},
+  {"title":"Alternative 4A: The user already has a list with this name","note":"Another user may use the same name.","sentences":[
+   ["User","enters","tag|name of an existing list","into","App"],
+   ["App","finds","tag|same name","among","lists|user's lists"],
+   ["App","shows","msg|“You already have a list with this name.”","to","User"]]},
+  {"title":"Alternative 4B: The name is empty or too long","sentences":[
+   ["User","enters","tag|list name with 41 characters","into","App"],
+   ["App","rejects","tag|long list name"],
+   ["App","shows","msg|“List name must be between 1 and 40 characters.”","to","User"]]}],
+ "story-05-show-lists": [
+  {"title":"Story 5: View the lists","note":"An empty list is shown with the number 0.","sentences":[
+   ["User","opens","menu|list overview","in","App"],
+   ["App","counts","todo|pending tasks","in","lists|each of the user's lists"],
+   ["App","shows","lists|id, name and pending count of each list","to","User"]]},
+  {"title":"Alternative 5A: The user has no lists","sentences":[
+   ["User","opens","menu|list overview","in","App"],
+   ["App","shows","msg|“You have no lists yet.”","to","User"]]}],
+ "story-06-delete-list": [
+  {"title":"Story 6: Delete an empty list","sentences":[
+   ["User","selects","list|empty list","in","App"],
+   ["App","checks","list|selected list","for","todo|tasks"],
+   ["App","removes","list|empty list","from","lists|user's lists"],
+   ["App","shows","msg|“List #1 deleted.”","to","User"]]},
+  {"title":"Alternative 6A: The list still contains a task","note":"A single done task is enough to keep the list.","sentences":[
+   ["User","selects","list|list with one done task","in","App"],
+   ["App","finds","task|done task","in","list|selected list"],
+   ["App","shows","msg|“Only an empty list can be deleted.”","to","User"]]}],
+ "story-07-add-task": [
+  {"title":"Story 7: Add a task","note":"The deadline is optional. Duplicate titles are allowed.","sentences":[
+   ["User","selects","list|list","in","App"],
+   ["User","enters","form|title, priority and deadline","into","App"],
+   ["App","adds","todo|pending task","to","list|selected list"],
+   ["App","shows","msg|“Task #1 added: Write report”","to","User"]]},
+  {"title":"Alternative 7A: The deadline has already passed","note":"An invalid title, priority or date is rejected in the same way.","sentences":[
+   ["User","enters","form|title, priority and yesterday's date","into","App"],
+   ["App","rejects","cal|past deadline"],
+   ["App","shows","msg|“Deadline must be today or later.”","to","User"]]}],
+ "story-08-show-tasks": [
+  {"title":"Story 8: View the tasks of a list","note":"Details: id, title, priority, deadline (or “No deadline”) and status.","sentences":[
+   ["User","selects","list|list","in","App"],
+   ["App","collects","todo|tasks","from","list|selected list"],
+   ["App","shows","form|full details of each task","to","User"]]},
+  {"title":"Alternative 8A: The list is empty","sentences":[
+   ["User","selects","list|empty list","in","App"],
+   ["App","shows","msg|“This list has no tasks.”","to","User"]]}],
+ "story-09-edit-task": [
+  {"title":"Story 9: Edit a pending task","note":"Values that are left empty do not change.","sentences":[
+   ["User","selects","todo|pending task","in","App"],
+   ["User","enters","form|new title, priority or deadline","into","App"],
+   ["App","updates","todo|selected task","with","form|new values"],
+   ["App","shows","todo|updated task","to","User"]]},
+  {"title":"Alternative 9A: One of the new values is invalid","note":"The task keeps its previous title, priority and deadline.","sentences":[
+   ["User","enters","form|valid title and past deadline","into","App"],
+   ["App","rejects","form|all new values"],
+   ["App","shows","msg|“Deadline must be today or later.”","to","User"]]},
+  {"title":"Alternative 9B: The task is already done","sentences":[
+   ["User","enters","form|new title for a done task","into","App"],
+   ["App","rejects","form|new title","of","task|done task"],
+   ["App","shows","msg|“Only a pending task can be edited.”","to","User"]]}],
+ "story-10-change-status": [
+  {"title":"Story 10: Change the status of a task","note":"A done task can be set back to pending in the same way.","sentences":[
+   ["User","selects","todo|pending task","in","App"],
+   ["User","chooses","flag|status “Done”","in","App"],
+   ["App","marks","todo|selected task","as","flag|done"],
+   ["App","shows","msg|“Task #1 is now Done.”","to","User"]]},
+  {"title":"Alternative 10A: The task already has the chosen status","sentences":[
+   ["User","selects","task|done task","in","App"],
+   ["User","chooses","flag|status “Done”","in","App"],
+   ["App","shows","msg|“Task is already Done.”","to","User"]]}],
+ "story-11-delete-task": [
+  {"title":"Story 11: Delete a task","note":"Pending and done tasks can both be deleted.","sentences":[
+   ["User","selects","todo|task","in","App"],
+   ["App","requests","msg|confirmation","from","User"],
+   ["User","confirms","bin|deletion","in","App"],
+   ["App","removes","todo|selected task","from","list|list"],
+   ["App","shows","msg|“Task #1 deleted.”","to","User"]]},
+  {"title":"Alternative 11A: The user cancels the deletion","note":"The task stays in its list.","sentences":[
+   ["User","selects","todo|task","in","App"],
+   ["App","requests","msg|confirmation","from","User"],
+   ["User","cancels","bin|deletion","in","App"],
+   ["App","shows","msg|“Deletion cancelled.”","to","User"]]}],
+ "story-12-overdue": [
+  {"title":"Story 12: View overdue tasks","note":"A task that is due today is not overdue.","sentences":[
+   ["User","opens","cal|overdue tasks","in","App"],
+   ["App","collects","todo|pending tasks with a past deadline","from","lists|all of the user's lists"],
+   ["App","sorts","todo|overdue tasks","by","cal|deadline, then id"],
+   ["App","shows","form|overdue tasks with their list names","to","User"]]},
+  {"title":"Alternative 12A: No task is overdue","sentences":[
+   ["User","opens","cal|overdue tasks","in","App"],
+   ["App","shows","msg|“You have no overdue tasks.”","to","User"]]}],
+ "shared-not-found": [
+  {"title":"Shared alternative: The list or task is not available to the user","note":"Stories 6 to 11. Nothing changes.","sentences":[
+   ["User","enters","tag|id of a missing or another user's item","into","App"],
+   ["App","searches for","tag|id","among","lists|user's lists and tasks"],
+   ["App","shows","msg|“Item not found.”","to","User"]]}]
+}

@@ -1,0 +1,313 @@
+=== To-Do List ===
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: kimia
+Password (at least 8 characters): password1
+Account created for kimia. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: kimia
+Password: password1
+Welcome, kimia!
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: Work
+List #1 created: Work
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: Draft
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 2027-01-12
+Task #1 added: Draft
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): Final draft
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 3
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 2027-01-20
+Task updated.
+#1 | Final draft | priority: High | deadline: 2027-01-20 | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): 
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 2
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 
+Task updated.
+#1 | Final draft | priority: Medium | deadline: 2027-01-20 | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): 
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): -
+Task updated.
+#1 | Final draft | priority: Medium | deadline: No deadline | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): Changed?
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 1
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 2027-01-01
+Error: Deadline must be today or later.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep):    
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 1
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 
+Error: Task title must be between 1 and 80 characters.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): Changed?
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 7
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 2027-01-30
+Error: Please choose one of the listed numbers.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 5
+List id: 1
+#1 | Final draft | priority: Medium | deadline: No deadline | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): 
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 2027-01-11
+Task updated.
+#1 | Final draft | priority: Medium | deadline: 2027-01-11 | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): Fixed title
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 
+Task updated.
+#1 | Fixed title | priority: Medium | deadline: 2027-01-11 | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 7
+Task id: 1
+New status (1-Pending, 2-Done): 2
+Task #1 is now Done.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 1
+New title (empty = keep): Nope
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 2027-01-01
+Error: Only a pending task can be edited.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 5
+List id: 1
+#1 | Fixed title | priority: Medium | deadline: 2027-01-11 | status: Done
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 6
+Task id: 44
+New title (empty = keep): x
+New priority (1-Low, 2-Medium, 3-High, empty = keep): 
+New deadline (yyyy-MM-dd, '-' = remove, empty = keep): 
+Error: Item not found.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 0
+Goodbye!

@@ -1,0 +1,34 @@
+@startuml deployment
+!include style.iuml
+skinparam nodesep 40
+skinparam ranksep 35
+skinparam node {
+  BackgroundColor white
+  BorderColor #1E2846
+}
+skinparam artifact {
+  BackgroundColor #EEF4FC
+  BorderColor #008080
+}
+skinparam component {
+  BackgroundColor white
+  BorderColor #1E2846
+}
+skinparam componentStyle uml2
+node "Personal computer" <<device>> as pc {
+  node "Operating system" <<executionEnvironment>> as os {
+    node "Terminal" <<executionEnvironment>> as terminal
+    node "Java Runtime 17+" <<executionEnvironment>> as jre {
+      artifact "todo-list-cli.jar" <<artifact>> as jar
+      note right of jar
+        Users, lists and tasks live in the
+        memory of this process. They are
+        lost when the program ends.
+      end note
+    }
+  }
+}
+component "app, cli, service, repository,\nrepository.memory, security, model" <<component>> as parts
+terminal -right- jre : <<standard input / output>>
+jar ..> parts : <<manifest>>
+@enduml

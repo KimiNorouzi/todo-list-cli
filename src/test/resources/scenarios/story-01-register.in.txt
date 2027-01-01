@@ -1,0 +1,25 @@
+# trimmed name, then the same name again
+1
+  kimia  
+password1
+1
+kimia
+another-pass
+# missing name, missing password, 7 characters
+1
+   
+password1
+1
+sara
+
+1
+sara
+1234567
+# exactly 8 characters
+1
+sara
+12345678
+2
+sara
+12345678
+0

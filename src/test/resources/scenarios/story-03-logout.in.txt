@@ -1,0 +1,26 @@
+1
+kimia
+password1
+2
+kimia
+password1
+1
+Home
+10
+# list operations are not offered to a guest any more
+5
+9
+# another person sees none of it
+1
+sara
+password2
+2
+sara
+password2
+2
+10
+2
+kimia
+password1
+2
+0

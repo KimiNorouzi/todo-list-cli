@@ -1,0 +1,88 @@
+@startuml class-services-lists
+!include style.iuml
+skinparam nodesep 30
+skinparam ranksep 60
+package "com.todolist.service" {
+class TodoListService {
+  - lists : TodoListRepository
+  - tasks : TaskRepository
+  - currentUser : CurrentUser
+  - guard : OwnershipGuard
+  + TodoListService(lists, tasks, currentUser, guard)
+  + create(name : String) : TodoList
+  + getSummaries() : List<ListSummary>
+  + delete(listId : long) : void
+}
+class TaskService {
+  - tasks : TaskRepository
+  - guard : OwnershipGuard
+  - clock : Clock
+  + TaskService(tasks, guard, clock)
+  + add(listId : long, title : String, priority : Priority, deadline : LocalDate) : Task
+  + getTasks(listId : long) : List<Task>
+  + getTask(taskId : long) : Task
+  + edit(taskId : long, edit : TaskEdit) : Task
+  + changeStatus(taskId : long, newStatus : TaskStatus) : Task
+  + delete(taskId : long) : void
+}
+class OverdueTaskService {
+  - lists : TodoListRepository
+  - tasks : TaskRepository
+  - currentUser : CurrentUser
+  - clock : Clock
+  + OverdueTaskService(lists, tasks, currentUser, clock)
+  + getOverdueTasks() : List<OverdueTask>
+}
+class OwnershipGuard {
+  - lists : TodoListRepository
+  - tasks : TaskRepository
+  - currentUser : CurrentUser
+  + OwnershipGuard(lists, tasks, currentUser)
+  + requireList(listId : long) : TodoList
+  + requireTask(taskId : long) : Task
+}
+interface CurrentUser <<interface>> {
+  + requireId() : long
+}
+}
+package "com.todolist.repository" {
+interface TodoListRepository <<interface>> {
+  + nextId() : long
+  + save(list : TodoList) : void
+  + findById(id : long) : Optional<TodoList>
+  + findByOwnerId(ownerId : long) : List<TodoList>
+  + deleteById(id : long) : boolean
+}
+interface TaskRepository <<interface>> {
+  + nextId() : long
+  + save(task : Task) : void
+  + findById(id : long) : Optional<Task>
+  + findByListId(listId : long) : List<Task>
+  + deleteById(id : long) : boolean
+}
+}
+package "com.todolist.repository.memory" {
+class InMemoryTodoListRepository {
+  - lists : Map<Long, TodoList>
+  - lastId : long
+}
+class InMemoryTaskRepository {
+  - tasks : Map<Long, Task>
+  - lastId : long
+}
+}
+TodoListService --> OwnershipGuard
+TaskService --> OwnershipGuard
+TodoListService --> CurrentUser
+OwnershipGuard --> CurrentUser
+OverdueTaskService --> CurrentUser
+TodoListService --> TodoListRepository
+TodoListService --> TaskRepository
+OwnershipGuard --> TodoListRepository
+OwnershipGuard --> TaskRepository
+TaskService --> TaskRepository
+OverdueTaskService --> TodoListRepository
+OverdueTaskService --> TaskRepository
+TodoListRepository <|.. InMemoryTodoListRepository
+TaskRepository <|.. InMemoryTaskRepository
+@enduml

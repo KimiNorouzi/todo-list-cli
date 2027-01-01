@@ -1,0 +1,257 @@
+=== To-Do List ===
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 1
+Username: kimia
+Password (at least 8 characters): password1
+Account created for kimia. You can log in now.
+
+--- Guest menu ---
+1) Register
+2) Log in
+0) Exit
+Choice: 2
+Username: kimia
+Password: password1
+Welcome, kimia!
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 1
+List name: Work
+List #1 created: Work
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title:   Write report  
+Priority (1-Low, 2-Medium, 3-High): 2
+Deadline (yyyy-MM-dd, empty for none): 
+Task #1 added: Write report
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: Write report
+Priority (1-Low, 2-Medium, 3-High): 3
+Deadline (yyyy-MM-dd, empty for none): 2027-01-10
+Task #2 added: Write report
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title:   
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 
+Error: Task title must be between 1 and 80 characters.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 
+Task #3 added: tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 
+Error: Task title must be between 1 and 80 characters.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: X
+Priority (1-Low, 2-Medium, 3-High): 4
+Error: Please choose one of the listed numbers.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: X
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 2027-01-09
+Error: Deadline must be today or later.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: X
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 2027-02-30
+Error: Please enter a valid date as yyyy-MM-dd.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 1
+Title: X
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 10/01/2027
+Error: Please enter a valid date as yyyy-MM-dd.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 4
+List id: 9
+Title: X
+Priority (1-Low, 2-Medium, 3-High): 1
+Deadline (yyyy-MM-dd, empty for none): 
+Error: Item not found.
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 5
+List id: 1
+#1 | Write report | priority: Medium | deadline: No deadline | status: Pending
+#2 | Write report | priority: High | deadline: 2027-01-10 | status: Pending
+#3 | tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt | priority: Low | deadline: No deadline | status: Pending
+
+--- Menu (kimia) ---
+1) Create list
+2) Show lists
+3) Delete list
+4) Add task
+5) Show tasks of a list
+6) Edit task
+7) Change task status
+8) Delete task
+9) Show overdue tasks
+10) Log out
+0) Exit
+Choice: 0
+Goodbye!

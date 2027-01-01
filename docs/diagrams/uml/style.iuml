@@ -1,0 +1,26 @@
+' Shared look of all UML diagrams
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #1E2846
+skinparam ArrowFontColor #008080
+skinparam ArrowFontSize 12
+skinparam classAttributeIconSize 0
+skinparam RoundCorner 6
+skinparam class {
+  BackgroundColor #FFF9E3
+  BackgroundColor<<interface>> #E8F1FC
+  BackgroundColor<<record>> #E9F5EA
+  BackgroundColor<<value object>> #E9F5EA
+  BackgroundColor<<enumeration>> #F1EAF8
+  BorderColor #1E2846
+}
+skinparam stereotypeCBackgroundColor white
+skinparam PackageBorderColor #9AA8B4
+skinparam PackageBackgroundColor #FBFCFC
+skinparam PackageFontSize 14
+skinparam NoteBackgroundColor #FFF9E8
+skinparam NoteBorderColor #C9B458
+set separator none
+hide circle

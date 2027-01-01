@@ -1,0 +1,1340 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  درس اصول طراحی نرم‌افزار — گزارش میان‌ترم عملی فردی (مدیریت کارهای روزانه)
+%%
+%%  نحوه کامپایل:   xelatex main.tex
+%%  فایل‌های لازم:  main.tex، پوشه figures/، aut-logo.png و قلم‌های B Nazanin
+%%                  (dsnotation.sty اختیاری است)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt,a4paper]{article}
+
+%%-----------------------------------------------------------------------------
+%%  بسته‌ها  (xepersian همواره باید آخرین بسته باشد)
+%%-----------------------------------------------------------------------------
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2cm,right=2cm,headsep=0.6cm,
+            footskip=1.1cm]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,unicode]{hyperref}
+
+%% اگر newunicodechar نصب نباشد، سند باز هم کامپایل می‌شود
+\IfFileExists{newunicodechar.sty}
+  {\usepackage{newunicodechar}}
+  {\providecommand{\newunicodechar}[2]{}}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.multipart,fit}
+
+%% اگر dsnotation.sty کنار فایل باشد بارگذاری می‌شود؛ اگر نباشد، سند باز هم کامپایل می‌شود
+\IfFileExists{dsnotation.sty}{\usepackage{dsnotation}}{}
+
+%% رنگ‌های قالب (فقط اگر dsnotation آن‌ها را تعریف نکرده باشد)
+\providecolor{dsink}{RGB}{30,40,70}
+\providecolor{dsgrey}{RGB}{110,110,120}
+\providecolor{dsgroup}{RGB}{70,110,170}
+\providecolor{dsgroupbg}{RGB}{238,244,252}
+\providecolor{dsaccent}{RGB}{200,90,40}
+\providecolor{dsnotebg}{RGB}{255,248,232}
+\providecolor{dsnotebd}{RGB}{215,160,60}
+
+%%==PREAMBLE-FONTS-BEGIN==
+\usepackage{xepersian}
+
+%%-----------------------------------------------------------------------------
+%%  قلم‌ها
+%%-----------------------------------------------------------------------------
+\settextfont[Scale=1.3,
+             BoldFont={B Nazanin Bold.ttf},
+             ItalicFont={BNazanin.ttf},
+             BoldItalicFont={B Nazanin Bold.ttf}]{BNazanin.ttf}
+%% اگر Times New Roman نصب نباشد، Liberation Serif با همان اندازه‌ها به کار می‌رود
+\IfFontExistsTF{Times New Roman}
+  {\newcommand{\latinserif}{Times New Roman}}
+  {\newcommand{\latinserif}{Liberation Serif}}
+\setlatintextfont[Scale=0.90]{\latinserif}
+\setlatinsansfont[Scale=0.90]{\latinserif}
+%% برای کد، قلم هم‌عرض لازم است (اگر Courier New نباشد، Menlo یا DejaVu Sans Mono)
+\IfFontExistsTF{Courier New}
+  {\setlatinmonofont[Scale=0.92]{Courier New}}
+  {\IfFontExistsTF{Menlo}
+     {\setlatinmonofont[Scale=0.85]{Menlo}}
+     {\setlatinmonofont[Scale=0.85]{DejaVu Sans Mono}}}
+
+%% قلم جایگزین برای نشانه‌هایی که B Nazanin ندارد (— • …)
+\newfontfamily\symbolfallbackfont[Scale=1.05]{\latinserif}
+\newunicodechar{—}{{\symbolfallbackfont\char"2014}}
+\newunicodechar{–}{{\symbolfallbackfont\char"2013}}
+\newunicodechar{…}{{\symbolfallbackfont\char"2026}}
+\newunicodechar{•}{{\symbolfallbackfont\char"2022}}
+%%==PREAMBLE-FONTS-END==
+
+%% نشانه‌ی گلوله‌ی فهرست‌ها
+\newcommand{\dsbullet}{\raisebox{0.28ex}{\tikz\fill[dsaccent] (0,0) circle (1.5pt);}}
+\newcommand{\dsbulletii}{\raisebox{0.28ex}{\tikz\draw[dsaccent,line width=0.5pt] (0,0) circle (1.3pt);}}
+\renewcommand{\labelitemi}{\dsbullet}
+\renewcommand{\labelitemii}{\dsbulletii}
+\setlist[itemize,1]{label=\dsbullet}
+\setlist[itemize,2]{label=\dsbulletii}
+
+%%-----------------------------------------------------------------------------
+%%  سبک عنوان‌ها
+%%-----------------------------------------------------------------------------
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{dsink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{dsink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{1.1em}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.6em}
+
+\captionsetup{font=small,labelfont=bf,justification=centering,skip=4pt}
+
+%%-----------------------------------------------------------------------------
+%%  سربرگ و پابرگ
+%%-----------------------------------------------------------------------------
+%% بدون سربرگ (برخی صفحه‌ها افقی‌اند)؛ فقط شماره صفحه در پابرگ
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\addtolength{\topmargin}{-12pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2.5em}
+\linespread{1.35}
+
+%%-----------------------------------------------------------------------------
+%%  ابزارهای کمکی
+%%-----------------------------------------------------------------------------
+% اصطلاح انگلیسی درون متن فارسی
+\newcommand{\en}[1]{\lr{\textsf{#1}}}
+% نام کلاس / متد / متغیر در متن
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+
+% جعبه نکته
+\newtcolorbox{dsremark}[1][]{
+  enhanced, breakable, colback=white, colframe=dsaccent,
+  boxrule=0.5pt, arc=1.5pt, left=5pt, right=5pt, top=4pt, bottom=4pt,
+  fontupper=\small, borderline west={2.2pt}{0pt}{dsaccent}, #1}
+
+% جعبه پاسخ کوتاه
+\definecolor{verdictteal}{RGB}{0,128,128}
+\newtcolorbox{verdict}[1][]{
+  enhanced, breakable, sharp corners,
+  colback=verdictteal!4,            % very light teal background
+  colframe=verdictteal!20,          % faint thin frame
+  boxrule=0.4pt,
+  borderline east={2pt}{0pt}{verdictteal},  % teal bar on the right
+  left=6pt, right=9pt, top=5pt, bottom=5pt,
+  #1}
+
+% جعبه کد قبل و بعد از بازطراحی
+\definecolor{beforered}{RGB}{185,70,70}
+\definecolor{aftergreen}{RGB}{40,130,70}
+\newtcolorbox{codebefore}[1]{
+  enhanced, colback=beforered!3, colframe=beforered!55, boxrule=0.5pt, arc=1.5pt,
+  left=4pt, right=4pt, top=2pt, bottom=2pt, fonttitle=\small\bfseries,
+  fontupper=\footnotesize\linespread{1.1}\selectfont, coltitle=white, colbacktitle=beforered!75, title={#1}}
+\newtcolorbox{codeafter}[1]{
+  enhanced, colback=aftergreen!3, colframe=aftergreen!55, boxrule=0.5pt, arc=1.5pt,
+  left=4pt, right=4pt, top=2pt, bottom=2pt, fonttitle=\small\bfseries,
+  fontupper=\footnotesize\linespread{1.1}\selectfont, coltitle=white, colbacktitle=aftergreen!75, title={#1}}
+
+% جداکننده بخش‌ها
+\newcommand{\qsep}{%
+  \vspace*{0.5cm}
+  {\color{dsgrey}\hrule height 0.5pt}
+  \vspace*{-0.6cm}}
+
+% شماره صفحه افقی در پایین صفحه‌های افقی (پابرگ معمولی در این صفحه‌ها خاموش است)
+\newcommand{\landscapepagenumber}{\vfill\centerline{\small\thepage}\vspace*{-0.6cm}}
+
+% نمودار در یک صفحه افقی (بدون عنوان بخش)
+\newcommand{\widefigure}[3]{% file, height, caption
+  \begin{landscape}
+  \thispagestyle{empty}
+  \begin{center}
+  \includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1}
+  \captionof{figure}{#3}
+  \end{center}
+  \landscapepagenumber
+  \end{landscape}}
+
+% بخش کامل در یک صفحه افقی: عنوان، متن کوتاه و نمودار
+\newcommand{\widesection}[5]{% title, text, file, height, caption
+  \begin{landscape}
+  \thispagestyle{empty}
+  \subsection*{#1}
+  #2
+  \begin{center}
+  \includegraphics[width=\linewidth,height=#4,keepaspectratio]{figures/#3}
+  \captionof{figure}{#5}
+  \end{center}
+  \landscapepagenumber
+  \end{landscape}}
+
+% لوگو: logo/aut-logo.png یا aut-logo.png
+\newcommand{\autlogo}[1]{%
+  \IfFileExists{logo/aut-logo.png}{\includegraphics[width=#1]{logo/aut-logo.png}}{%
+  \IfFileExists{aut-logo.png}{\includegraphics[width=#1]{aut-logo.png}}{}}}
+
+
+% عنوان بخش و زیربخش همراه با ثبت در فهرست مطالب
+\newcommand{\sect}[1]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
+\newcommand{\subsect}[1]{\subsection*{#1\phantomsection\addcontentsline{toc}{subsection}{#1}}}
+
+% ستون جدول بدون کشیدگی فاصله‌ها
+% کسرهای هر جدول مجموعاً ۱ است تا همه جدول‌ها عرض کامل متن را داشته باشند
+% R: متن فارسی (راست به چپ)، L: کد و انگلیسی (چپ به راست)
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{\dimexpr #1\textwidth-2\tabcolsep\relax}}
+\newcolumntype{L}[1]{>{\setLTR\raggedright\arraybackslash}p{\dimexpr #1\textwidth-2\tabcolsep\relax}}
+
+% نمودار داستان دامنه
+\newcommand{\storyfigure}[3]{% file, label, caption
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/#1}
+  \caption{#3}\label{#2}
+  \end{figure}}
+
+\hypersetup{
+  pdftitle={میان‌ترم عملی فردی — مدیریت کارهای روزانه},
+  pdfauthor={کیمیا نوروزی},
+  pdfsubject={To-Do List},
+  colorlinks=false}
+
+
+\begin{document}
+
+%%=============================================================================
+%%  صفحه عنوان
+%%=============================================================================
+\thispagestyle{empty}
+\begin{center}
+\linespread{1}\selectfont
+\vspace*{0.2cm}
+\autlogo{3.6cm}
+
+\vspace{0.7cm}
+{\large \textbf{دانشکده ریاضی و علوم کامپیوتر}}
+
+\vspace{0.9cm}
+{\color{dsgroup}\rule{0.78\textwidth}{0.8pt}}
+
+\vspace{0.6cm}
+{\huge\bfseries اصول طراحی نرم‌افزار}
+
+\vspace{0.6cm}
+\textbf{\textcolor{teal}{{\Large گزارش میان‌ترم عملی فردی}}}
+
+\vspace{0.45cm}
+\textbf{\large مدیریت کارهای روزانه (\lr{To-Do List})}
+
+\vspace{0.6cm}
+{\color{dsgroup}\rule{0.78\textwidth}{0.8pt}}
+
+\vspace{1cm}
+{\large استاد درس}\\[0.3em]
+{\Large\bfseries دکتر هانیه فلاح}
+
+\vspace{1cm}
+{\large\bfseries کیمیا نوروزی - ۴۰۱۱۲۰۵۲}
+
+\vspace{0.9cm}
+آدرس مخزن:\quad \href{https://github.com/KimiNorouzi/todo-list-cli}{\lr{\texttt{github.com/KimiNorouzi/todo-list-cli}}}
+\end{center}
+
+\vfill
+\begin{center}{\color{dsgrey}\large دی ۱۴۰۵}\end{center}
+\clearpage
+\setcounter{page}{1}
+
+{\small\linespread{1.08}\selectfont
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{فهرست مطالب}
+\tableofcontents}
+
+%%=============================================================================
+\sect{۱. معرفی سامانه}
+%%=============================================================================
+سامانه حاضر یک برنامه خط فرمان برای مدیریت کارهای شخصی است که با جاوا ۱۷ و بدون کتابخانه خارجی
+پیاده‌سازی شده است. مهمان می‌تواند ثبت‌نام کند و وارد حساب خود شود. کاربر کارهای خود را در فهرست‌های
+جداگانه سازمان می‌دهد، برای هر کار اولویت و مهلت تعیین می‌کند، وضعیت آن را تغییر می‌دهد و کارهای
+عقب‌افتاده همه فهرست‌ها را یک‌جا می‌بیند. داده‌ها در حافظه نگه‌داری می‌شوند.
+
+پروژه در دو نسخه تحویل می‌شود. نسخه اولیه هر ۱۲ داستان کاربری را با ساختاری ساده اجرا می‌کند. نسخه نهایی
+همان رفتار را با معماری لایه‌ای، واسط‌های مخزن و اصول \en{SOLID} ارائه می‌دهد.
+
+\begin{verdict}
+خروجی کامل برنامه در ۱۴ سناریو پیش و پس از بازطراحی مقایسه شد و در همه آن‌ها یکسان است. نسخه نهایی
+\textbf{۳۵ آزمون موفق} دارد.
+\end{verdict}
+
+\subsect{۱-۱. واژگان دامنه}
+واژه‌های زیر در نمودارها، کد و متن گزارش معنای ثابتی دارند.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{R{0.24} L{0.22} R{0.54}}
+\toprule
+\textbf{واژه} & \rl{\textbf{نام در کد}} & \textbf{تعریف} \\
+\midrule
+مهمان & \en{Guest} & شخصی که وارد حساب نشده است \\
+کاربر & \code{User} & شخصی با حساب ثبت‌شده که وارد آن شده است \\
+فهرست & \code{TodoList} & مجموعه‌ای نام‌دار از کارها، متعلق به یک کاربر \\
+کار & \code{Task} & یک فعالیت با عنوان، اولویت، مهلت اختیاری و وضعیت \\
+مهلت & \code{Deadline} & آخرین روز انجام کار \\
+انجام‌نشده / انجام‌شده & \code{PENDING, DONE} & دو وضعیت ممکن هر کار \\
+عقب‌افتاده & \code{isOverdue} & کار انجام‌نشده‌ای که مهلت آن پیش از امروز است \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%%=============================================================================
+\sect{۲. داستان‌های دامنه}
+%%=============================================================================
+برای هر داستان کاربری یک داستان دامنه رسم شده است. نقش‌ها در ستون‌های عمودی قرار دارند: مهمان یا کاربر در
+سمت چپ و برنامه (\en{To-Do App}) در میانه. هر سطر یک جمله است که با شماره ترتیب آغاز می‌شود و از نقش
+آغازگر، فعالیت، شیء کاری و مقصد تشکیل شده است. برای نمونه، جمله نخست شکل \ref{fig:s1} چنین خوانده
+می‌شود: \en{Guest enters username and password into To-Do App}.
+
+مسیرهای جایگزین در قاب‌های جداگانه با شماره‌هایی مانند \en{1A} و \en{1B} آمده‌اند، زیرا در این نمادگذاری
+شرط وجود ندارد و هر حالت باید داستان مستقلی داشته باشد. عبارت‌های داخل گیومه پیام‌های واقعی برنامه‌اند.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{R{0.26} R{0.34} R{0.4}}
+\toprule
+\textbf{جزء داستان} & \textbf{نمایش در شکل} & \textbf{کاربرد در این پروژه} \\
+\midrule
+نقش (\en{Actor}) & ستون عمودی با نماد شخص یا رایانه & \en{Guest}، \en{User} و \en{To-Do App}؛ هر نقش در هر داستان یک بار \\
+شیء کاری (\en{Work Object}) & نماد همراه با نام & حساب، فهرست، کار، مهلت، پیام \\
+فعالیت (\en{Activity}) & پیکان با فعل سبزرنگ & مانند \en{enters}، \en{selects} و \en{removes} \\
+شماره ترتیب & دایره در آغاز پیکان & ترتیب رخ دادن جمله‌ها \\
+یادداشت & متن سمت راست عنوان قاب & قاعده یا نتیجه مربوط به همان داستان \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+در اشیای کاری، مربع خالی نشان‌دهنده کار انجام‌نشده و مربع تیک‌خورده نشان‌دهنده کار انجام‌شده است.
+
+\subsect{۲-۱. حساب کاربری}
+
+\subsubsection*{داستان ۱: ثبت‌نام}
+\storyfigure{domain-story-01-register}{fig:s1}{داستان دامنه ثبت‌نام و مسیرهای جایگزین آن}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} برنامه ابتدا یکتا بودن نام کاربری را در میان حساب‌های موجود بررسی می‌کند و
+        سپس حساب را با رمز هش‌شده می‌سازد. رمز خام در هیچ مرحله‌ای ذخیره نمی‌شود.
+  \item \textbf{مسیر \en{1A}:} نام کاربری پس از حذف فاصله‌های ابتدا و انتها با حساب دیگری یکسان است.
+  \item \textbf{مسیر \en{1B}:} رمز کمتر از ۸ نویسه دارد. خالی بودن نام یا رمز نیز به همین شکل رد می‌شود.
+  \item \textbf{نتیجه:} در هر دو مسیر جایگزین حسابی ساخته نمی‌شود.
+\end{itemize}
+
+\clearpage
+\subsubsection*{داستان ۲: ورود}
+\storyfigure{domain-story-02-login}{fig:s2}{داستان دامنه ورود و مسیر جایگزین آن}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} با درست بودن نام کاربری و رمز، منوی کاربر باز می‌شود و مهمان از این پس در نقش
+        کاربر عمل می‌کند.
+  \item \textbf{مسیر \en{2A}:} شخص در نقش مهمان باقی می‌ماند. پیام خطا برای نام ناموجود و رمز نادرست
+        یکسان است تا وجود یک نام کاربری از روی پیام قابل تشخیص نباشد.
+\end{itemize}
+
+\subsubsection*{داستان ۳: خروج}
+\storyfigure{domain-story-03-logout}{fig:s3}{داستان دامنه خروج و درخواست بدون ورود}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} دسترسی به فهرست‌ها و کارها بسته می‌شود، اما داده‌ها برای ورود بعدی باقی
+        می‌مانند.
+  \item \textbf{مسیر \en{3A}:} پس از خروج، هیچ‌یک از عملیات داستان‌های ۴ تا ۱۲ در دسترس نیست. منوی مهمان
+        این گزینه‌ها را ندارد و سرویس‌ها نیز مستقل از منو، درخواست بدون ورود را رد می‌کنند.
+\end{itemize}
+
+\clearpage
+\subsect{۲-۲. مسیر جایگزین مشترک: مورد یافت نشد}
+\storyfigure{domain-shared-not-found}{fig:shared}{مسیر مشترک عملیاتی که شناسه دریافت می‌کنند}
+هر عملیاتی که شناسه فهرست یا کار را دریافت می‌کند، آن را فقط در میان داده‌های کاربر فعلی معتبر می‌داند.
+شناسه ناموجود و شناسه متعلق به کاربر دیگر پاسخ یکسانی دارند؛ بنابراین کاربر از وجود داده‌های دیگران آگاه
+نمی‌شود. این مسیر در داستان‌های ۶ تا ۱۱ مشترک است و در شکل‌های بعدی تکرار نشده است.
+
+\subsect{۲-۳. مدیریت فهرست‌ها}
+
+\subsubsection*{داستان ۴: ایجاد فهرست}
+\storyfigure{domain-story-04-create-list}{fig:s4}{داستان دامنه ایجاد فهرست و مسیرهای جایگزین آن}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} نام جدید با فهرست‌های دیگر همان کاربر مقایسه می‌شود و فهرست خالی به حساب او
+        اضافه می‌شود.
+  \item \textbf{مسیر \en{4A}:} نام فهرست در محدوده یک کاربر یکتاست؛ دو کاربر متفاوت می‌توانند نام یکسانی
+        به کار ببرند.
+  \item \textbf{مسیر \en{4B}:} طول نام پس از حذف فاصله‌های ابتدا و انتها باید بین ۱ تا ۴۰ نویسه باشد.
+\end{itemize}
+
+\clearpage
+\subsubsection*{داستان ۵: مشاهده فهرست‌ها}
+\storyfigure{domain-story-05-show-lists}{fig:s5}{داستان دامنه مشاهده فهرست‌ها}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} تعداد کارهای انجام‌نشده هر فهرست در لحظه درخواست شمرده می‌شود. فهرست خالی با
+        عدد صفر نمایش داده می‌شود.
+  \item \textbf{مسیر \en{5A}:} اگر کاربر هیچ فهرستی نداشته باشد، پیام مشخصی جایگزین جدول خالی می‌شود.
+\end{itemize}
+
+\subsubsection*{داستان ۶: حذف فهرست}
+\storyfigure{domain-story-06-delete-list}{fig:s6}{داستان دامنه حذف فهرست و رد آن}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} پیش از حذف، نبود هرگونه کار در فهرست بررسی می‌شود.
+  \item \textbf{مسیر \en{6A}:} فهرستی که فقط یک کار انجام‌شده دارد نیز قابل حذف نیست. ملاک حذف، خالی بودن
+        فهرست است و نه صفر بودن تعداد کارهای باقی‌مانده.
+\end{itemize}
+
+\clearpage
+\subsect{۲-۴. مدیریت کارها}
+
+\subsubsection*{داستان ۷: افزودن کار}
+\storyfigure{domain-story-07-add-task}{fig:s7}{داستان دامنه افزودن کار و رد مقدار نامعتبر}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} کار با وضعیت انجام‌نشده و شناسه یکتا به فهرست انتخاب‌شده اضافه می‌شود. چون
+        عنوان تکراری مجاز است، شناسه تنها راه ارجاع به یک کار است.
+  \item \textbf{مسیر \en{7A}:} مهلت باید امروز یا پس از آن باشد. عنوان خالی یا بلندتر از ۸۰ نویسه، اولویت
+        خارج از سه مقدار مجاز و تاریخ ناممکن مانند \en{2027-02-30} نیز مانع ثبت کار می‌شوند.
+\end{itemize}
+
+\subsubsection*{داستان ۸: مشاهده کارهای یک فهرست}
+\storyfigure{domain-story-08-show-tasks}{fig:s8}{داستان دامنه مشاهده کارهای یک فهرست}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} شناسه، عنوان، اولویت، مهلت و وضعیت هر کار نمایش داده می‌شود و داده‌ای تغییر
+        نمی‌کند.
+  \item \textbf{مسیر \en{8A}:} فهرست موجود ولی خالی پیام خود را دارد و با مسیر «مورد یافت نشد» در شکل
+        \ref{fig:shared} متفاوت است.
+\end{itemize}
+
+\clearpage
+\subsubsection*{داستان ۹: ویرایش کار}
+\storyfigure{domain-story-09-edit-task}{fig:s9}{داستان دامنه ویرایش کار و مسیرهای جایگزین آن}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} کاربر هر ترکیبی از عنوان، اولویت و مهلت را تغییر می‌دهد. مقدار واردنشده ثابت
+        می‌ماند و حذف مهلت نیز مجاز است.
+  \item \textbf{مسیر \en{9A}:} ویرایش یک عملیات تجزیه‌ناپذیر است؛ نامعتبر بودن یک مقدار همه تغییرات را
+        لغو می‌کند.
+  \item \textbf{مسیر \en{9B}:} کار انجام‌شده قابل ویرایش نیست، مگر آنکه ابتدا با داستان ۱۰ به وضعیت
+        انجام‌نشده بازگردد.
+\end{itemize}
+
+\clearpage
+\subsubsection*{داستان ۱۰: تغییر وضعیت کار}
+\storyfigure{domain-story-10-change-status}{fig:s10}{داستان دامنه تغییر وضعیت کار}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} کاربر وضعیت مقصد را صریح انتخاب می‌کند. تغییر در هر دو جهت مجاز است و تعداد
+        کارهای باقی‌مانده در داستان ۵ پس از آن به‌روز است.
+  \item \textbf{مسیر \en{10A}:} درخواست ثبت وضعیت فعلی رد می‌شود. انتخاب صریح وضعیت مقصد، تشخیص این حالت را
+        ممکن می‌کند.
+\end{itemize}
+
+\clearpage
+\subsubsection*{داستان ۱۱: حذف کار}
+\storyfigure{domain-story-11-delete-task}{fig:s11}{داستان دامنه حذف کار و انصراف از آن}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} چون حذف برگشت‌پذیر نیست، برنامه پیش از آن تأیید کاربر را درخواست می‌کند. حذف در
+        هر دو وضعیت مجاز است.
+  \item \textbf{مسیر \en{11A}:} با انصراف کاربر، عملیات پایان می‌یابد و کار در فهرست باقی می‌ماند.
+\end{itemize}
+
+\clearpage
+\subsubsection*{داستان ۱۲: مشاهده کارهای عقب‌افتاده}
+\storyfigure{domain-story-12-overdue}{fig:s12}{داستان دامنه مشاهده کارهای عقب‌افتاده}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{جریان اصلی:} کارهای انجام‌نشده با مهلت پیش از امروز از همه فهرست‌های کاربر گردآوری و به
+        ترتیب مهلت مرتب می‌شوند؛ در مهلت برابر، شناسه کوچک‌تر مقدم است. نام فهرست در کنار هر کار
+        نمایش داده می‌شود.
+  \item \textbf{مسیر \en{12A}:} در نبود کار عقب‌افتاده پیام مشخصی نمایش داده می‌شود. کاری که مهلت آن امروز
+        است، عقب‌افتاده به شمار نمی‌آید.
+\end{itemize}
+
+%%=============================================================================
+\sect{۳. مدل دامنه}
+%%=============================================================================
+مدل دامنه از اسم‌ها و قواعد داستان‌ها استخراج شده است. مفهومی که هویت آن در طول زمان حفظ می‌شود موجودیت و
+مفهومی که فقط با مقدار خود شناخته می‌شود شیء مقداری است.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{0.4} R{0.16} R{0.44}}
+\toprule
+\rl{\textbf{مفهوم}} & \textbf{نوع} & \textbf{مبنای تصمیم} \\
+\midrule
+\code{User, TodoList, Task} & موجودیت & با تغییر ویژگی‌ها هویت آن‌ها ثابت می‌ماند؛ برابری بر اساس شناسه \\
+\code{Username, ListName, TaskTitle} & شیء مقداری & متن همراه با قاعده طول و حذف فاصله‌های ابتدا و انتها \\
+\code{RawPassword, PasswordHash} & شیء مقداری & تفکیک نوع رمز خام از رمز قابل ذخیره \\
+\code{Deadline} & شیء مقداری & تاریخ همراه با قاعده «از امروز به بعد» \\
+\code{Priority, TaskStatus} & شمارشی & مجموعه بسته مقادیر مجاز \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsect{۳-۱. شرح مدل}
+\textbf{روابط و تعدد.} هر کاربر صفر یا چند فهرست و هر فهرست صفر یا چند کار دارد. در جهت مقابل، هر فهرست
+دقیقاً یک مالک دارد و هر کار دقیقاً به یک فهرست تعلق دارد. مالک کار از طریق فهرست آن تعیین می‌شود و در
+\code{Task} تکرار نشده است.
+
+\textbf{نوع رابطه فهرست و کار.} این رابطه به صورت ارتباط (\en{Association}) مدل شده است و نه ترکیب
+(\en{Composition})، زیرا ترکیب به معنای حذف کارها همراه با فهرست است، در حالی که داستان ۶ حذف فهرست دارای
+کار را منع می‌کند. رابطه موجودیت‌ها با اشیای مقداری‌شان ترکیب است، چون این مقادیر خارج از موجودیت خود
+معنای مستقلی ندارند.
+
+\textbf{محل قواعد.} هر شیء مقداری اعتبار خود را هنگام ساخته شدن بررسی می‌کند؛ در نتیجه نمونه نامعتبر در
+برنامه وجود ندارد. \code{Task} قواعد وضعیت خود را اعمال می‌کند: متد \code{edit} برای کار انجام‌شده و متد
+\code{changeStatus} برای وضعیت تکراری درخواست را رد می‌کنند. متد \code{edit} هر سه مقدار را با هم دریافت
+می‌کند تا ویرایش ناقص ممکن نباشد.
+
+\textbf{وابستگی به زمان.} قاعده «از امروز به بعد» فقط هنگام ثبت مهلت برقرار است، زیرا مهلت معتبر با گذشت
+زمان به گذشته می‌رسد و کار عقب‌افتاده از همین راه پدید می‌آید. متدهای \code{Deadline.of} و
+\code{Task.isOverdue} تاریخ امروز را به عنوان پارامتر دریافت می‌کنند و به ساعت سیستم وابسته نیستند.
+
+\widefigure{domain-model}{15.2cm}{مدل دامنه: موجودیت‌ها، اشیای مقداری، روابط، تعدد، فیلدها و امضای متدها\label{fig:domain}}
+
+%%=============================================================================
+\sect{۴. پیاده‌سازی اولیه}
+%%=============================================================================
+نسخه اولیه از چهار بسته \code{model}، \code{service}، \code{cli} و \code{app} تشکیل شده و هر ۱۲ داستان را
+اجرا می‌کند. سرویس‌ها مستقیماً با سه شیء \code{Map} کار می‌کنند و کل رابط کاربری در کلاس \code{TodoCli}
+قرار دارد. این نسخه با برچسب \code{v0.1.0} ثبت شده است. بررسی کد آن موارد زیر را نشان داد که مبنای
+بازطراحی قرار گرفتند.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{R{0.48} L{0.15} R{0.37}}
+\toprule
+\textbf{وضعیت در نسخه اولیه} & \rl{\textbf{نشانه}} & \textbf{پیامد} \\
+\midrule
+\code{UserService} قواعد حساب، الگوریتم هش و کاربر فعلی را با هم دارد & \en{Fragility} & سه دلیل مستقل برای تغییر یک کلاس \\
+سرویس‌ها به ساختار \code{Map} وابسته‌اند & \en{Immobility} & تغییر ذخیره‌سازی نیازمند بازنویسی سرویس‌هاست \\
+بررسی مالکیت در سه متد تکرار شده است & \en{Rigidity} & تغییر قاعده دسترسی چند محل را درگیر می‌کند \\
+متد ویرایش پرچم \code{removeDeadline} دارد & \en{Fragility} & امکان ترکیب متناقض پارامترها \\
+\code{TodoCli} همه صفحه‌ها و منوها را در ۲۶۳ خط دارد & \en{Rigidity} & هر تغییر رابط کاربری همین کلاس را تغییر می‌دهد \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%%=============================================================================
+\sect{۵. معماری لایه‌ای}
+%%=============================================================================
+وابستگی‌ها یک‌طرفه‌اند: \code{cli} فقط سرویس‌ها را می‌شناسد، سرویس‌ها فقط به واسط‌های مخزن وابسته‌اند و
+پیاده‌سازی‌ها همان واسط‌ها را محقق می‌کنند. کلاس \code{Main} تنها محلی است که پیاده‌سازی‌ها را انتخاب و از
+طریق سازنده به سرویس‌ها تحویل می‌دهد. آزمون \code{LayerTest} جهت وابستگی‌ها را با خواندن \code{import}های
+همه فایل‌ها بررسی می‌کند.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{0.42} R{0.58}}
+\toprule
+\rl{\textbf{بسته}} & \textbf{مسئولیت} \\
+\midrule
+\code{com.todolist.app} & ساخت و اتصال اجزا و آغاز برنامه \\
+\code{com.todolist.cli} & دریافت ورودی، بررسی شکل آن و نمایش نتیجه \\
+\code{com.todolist.service} & اجرای موارد کاربرد، بررسی ورود و مالکیت \\
+\code{com.todolist.repository} & قرارداد دسترسی به داده‌ها \\
+\code{com.todolist.repository.memory} & پیاده‌سازی درون‌حافظه‌ای مخزن‌ها \\
+\code{com.todolist.security} & هش رمز عبور با \en{PBKDF2} و نمک تصادفی \\
+\code{com.todolist.model} & موجودیت‌ها، اشیای مقداری و قواعد دامنه \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsect{۵-۱. مسئولیت لایه‌ها در هر داستان}
+{\footnotesize
+\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{R{0.16} R{0.24} R{0.37} L{0.23}}
+\toprule
+\textbf{داستان} & \textbf{\lr{cli}} & \textbf{سرویس و مدل} & \rl{\textbf{مخزن}} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+۱. ثبت‌نام & دریافت نام و رمز & \code{AuthService.register}: یکتایی نام، هش رمز و ساخت حساب & \code{findByUsername} \newline \code{nextId, save} \\
+۲. ورود & دریافت نام و رمز & \code{AuthService.login}: تطبیق رمز و آغاز نشست & \code{findByUsername} \\
+۳. خروج & نمایش منوی مهمان & \code{AuthService.logout}: پایان نشست & — \\
+۴. ایجاد فهرست & دریافت نام & \code{TodoListService.create}: یکتایی نام نزد کاربر؛ طول نام در \code{ListName} & \code{findByOwnerId} \newline \code{nextId, save} \\
+۵. مشاهده فهرست‌ها & نمایش ردیف‌ها یا پیام نبود فهرست & \code{getSummaries}: شمارش کارهای انجام‌نشده & \code{findByOwnerId} \newline \code{findByListId} \\
+۶. حذف فهرست & دریافت شناسه، نمایش دلیل رد & \code{TodoListService.delete}: مالکیت و خالی بودن & \code{findById} \newline \code{findByListId} \newline \code{deleteById} \\
+۷. افزودن کار & دریافت مقادیر، تبدیل تاریخ و اولویت & \code{TaskService.add}: مالکیت فهرست؛ قواعد عنوان و مهلت در مدل & \code{findById} \newline \code{nextId, save} \\
+۸. مشاهده کارها & نمایش مشخصات یا پیام فهرست خالی & \code{getTasks}: مالکیت فهرست & \code{findById} \newline \code{findByListId} \\
+۹. ویرایش کار & تشخیص حفظ، حذف یا تغییر هر مقدار & \code{TaskService.edit}: اعتبار همه مقادیر پیش از تغییر & \code{findById, save} \\
+۱۰. تغییر وضعیت & دریافت وضعیت مقصد & \code{changeStatus}: مالکیت؛ رد وضعیت تکراری در \code{Task} & \code{findById, save} \\
+۱۱. حذف کار & دریافت تأیید کاربر & \code{TaskService.delete}: مالکیت & \code{findById} \newline \code{deleteById} \\
+۱۲. عقب‌افتاده‌ها & نمایش کار با نام فهرست & \code{OverdueTaskService}: گردآوری و مرتب‌سازی؛ تشخیص در \code{Task.isOverdue} & \code{findByOwnerId} \newline \code{findByListId} \\
+\end{longtable}}
+
+تأیید حذف در \code{cli} انجام می‌شود، زیرا بخشی از گفت‌وگو با کاربر است. بررسی مالکیت در سرویس قرار دارد تا
+برای هر رابط کاربری دیگری نیز به‌طور یکسان اعمال شود.
+
+\clearpage
+\subsect{۵-۲. قرارداد واسط‌های مخزن}
+قرارداد کامل هر متد به صورت \en{Javadoc} در کد آمده است و جدول زیر خلاصه آن را نشان می‌دهد.
+
+\begin{center}\footnotesize
+\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{L{0.24} L{0.32} R{0.44}}
+\toprule
+\rl{\textbf{واسط}} & \rl{\textbf{متد}} & \textbf{نتیجه} \\
+\midrule
+\rl{هر سه واسط} & \code{nextId()} & شناسه‌ای مثبت که پیش‌تر داده نشده است \\
+ & \code{save(entity)} & ثبت یا جایگزینی مورد هم‌شناسه؛ سایر موارد تغییر نمی‌کنند \\
+\midrule
+\code{UserRepository} & \code{findByUsername(Username)} & کاربر هم‌نام یا \code{Optional.empty()} \\
+\midrule
+\code{TodoListRepository} & \code{findById(long)} & فهرست یا \code{Optional.empty()} \\
+ & \code{findByOwnerId(long)} & فهرست‌های کاربر به ترتیب شناسه؛ در نبود داده، لیست خالی \\
+ & \code{deleteById(long)} & \code{true} در صورت حذف، \code{false} در نبود شناسه \\
+\midrule
+\code{TaskRepository} & \code{findById(long)} & نسخه مستقل کار یا \code{Optional.empty()} \\
+ & \code{findByListId(long)} & نسخه مستقل کارهای فهرست به ترتیب شناسه؛ در نبود داده، لیست خالی \\
+ & \code{deleteById(long)} & \code{true} در صورت حذف، \code{false} در نبود شناسه \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{تمایز نتیجه خالی از خطای دسترسی.} نتیجه خالی نشان می‌دهد جست‌وجو کامل شده و موردی یافت نشده است.
+ناتوانی در انجام جست‌وجو با \code{DataAccessException} اعلام می‌شود. در رابط کاربری، حالت نخست پیام
+\en{Item not found.} و حالت دوم پیام خطای سیستم را نمایش می‌دهد.
+
+\textbf{استقلال نسخه‌ها.} \code{Task} تغییرپذیر است؛ بنابراین مخزن هنگام خواندن و نوشتن از آن کپی می‌گیرد و
+تغییرات فقط پس از فراخوانی \code{save} ثبت می‌شوند. این رفتار با ذخیره‌سازی پایدار سازگار است و جایگزینی
+پیاده‌سازی را بدون تغییر سرویس‌ها ممکن می‌کند.
+
+%%=============================================================================
+\sect{۶. رعایت اصول \lr{SOLID}}
+%%=============================================================================
+این بخش برای هر اصل نشان می‌دهد که نسخه اولیه کدام قسمت از آن را رعایت نمی‌کرد، این وضعیت چه پیامدی داشت و نسخه
+نهایی چگونه آن را برطرف کرد. هر دو نسخه رفتار یکسان و درستی دارند؛ تفاوت آن‌ها در کیفیت طراحی و هزینه تغییر
+است.
+
+\begin{dsremark}
+\textbf{راهنمای رنگ‌ها.} کادر \textcolor{beforered}{\textbf{قرمز}} کد نسخه اولیه (مرحله ۲، پیش از بازطراحی) و کادر
+\textcolor{aftergreen}{\textbf{سبز}} کد نسخه نهایی (مرحله ۳، پس از بازطراحی) را نشان می‌دهد. رنگ قرمز به معنای خطای
+اجرایی نیست؛ این کد درست کار می‌کند، اما اصل مورد بحث را رعایت نمی‌کند. برای کوتاهی، بخش‌های نامرتبط کد با
+\lr{...} حذف شده‌اند.
+\end{dsremark}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{L{0.1} R{0.45} R{0.45}}
+\toprule
+\rl{\textbf{اصل}} & \textbf{مشکل نسخه اولیه} & \textbf{راه‌حل نسخه نهایی} \\
+\midrule
+\en{SRP} & یک سرویس، قواعد حساب، هش رمز و نشست را با هم بر عهده داشت & تقسیم به سه کلاس و تمرکز بررسی مالکیت در یک محل \\
+\en{OCP} & حالت‌های مهلت با پرچم و \code{if}، گزینه‌های منو با \code{switch} & مدل‌سازی هر حالت و هر گزینه به صورت یک شیء \\
+\en{LSP} & درستی سرویس به جزئیات اعلام‌نشده ذخیره‌سازی وابسته بود & قرارداد صریح و آزمون مشترک برای هر پیاده‌سازی \\
+\en{ISP} & سرویس‌ها برای یک متد به کل \code{UserService} وابسته بودند & واسط تک‌متدی \code{CurrentUser} و مخزن‌های جداگانه \\
+\en{DIP} & سرویس‌ها به \code{Map} و الگوریتم هش وابسته بودند & وابستگی به واسط‌ها و تزریق از سازنده \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%%-----------------------------------------------------------------------------
+\clearpage
+\subsect{۶-۱. اصل تک‌مسئولیتی (\lr{SRP})}
+\textbf{تعریف.} هر کلاس باید فقط یک دلیل برای تغییر داشته باشد. اگر دو نیاز مستقل، تغییر یک کلاس را لازم کنند، آن
+کلاس دو مسئولیت دارد.
+
+\begin{codebefore}{نسخه اولیه — نقض \lr{SRP} در \lr{UserService}}
+\begin{latin}
+\begin{verbatim}
+public class UserService {
+    private final Map<Long, User> users;
+    private User currentUser;                       // 1. session state
+
+    public User register(String username, String password) {
+        ...                                         // 2. account rules
+        if (findByName(name) != null) {
+            throw new DomainException("This username is already taken.");
+        }
+        User user = new User(nextId++, name, hash(rawPassword.value()));
+        ...
+    }
+    private PasswordHash hash(String password) { ... }   // 3. hashing
+    private byte[] derive(String password, byte[] salt) { ... }
+}
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+
+\textbf{دلیل نقض.} این کلاس سه دلیل مستقل برای تغییر دارد:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item تغییر قواعد حساب، مانند شرط جدید برای نام کاربری؛
+  \item تغییر روش هش، مانند جایگزینی الگوریتم یا افزایش تعداد تکرار؛
+  \item تغییر شیوه نگه‌داری نشست، مانند افزودن زمان انقضا.
+\end{itemize}
+پیامد این ترکیب، شکنندگی (\en{Fragility}) است: اصلاح الگوریتم هش در همان کلاسی انجام می‌شود که ورود و ثبت‌نام را
+اجرا می‌کند و می‌تواند آن‌ها را مختل کند. قواعد ثبت‌نام نیز بدون اجرای هش واقعی، که عمداً کند است، قابل آزمون
+نبودند.
+
+\begin{codeafter}{نسخه نهایی — رعایت \lr{SRP} با سه کلاس مستقل}
+\begin{latin}
+\begin{verbatim}
+public final class AuthService {                    // account rules only
+    private final UserRepository users;
+    private final PasswordHasher hasher;
+    private final Session session;
+    ...
+}
+public final class Pbkdf2PasswordHasher             // hashing only
+        implements PasswordHasher { ... }
+public final class Session                          // signed-in user only
+        implements CurrentUser { ... }
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+\textbf{دلیل رعایت.} هر یک از سه تغییر بالا اکنون به یک کلاس محدود است. \code{AuthService} فقط مراحل ثبت‌نام، ورود و
+خروج را هماهنگ می‌کند و از جزئیات هش آگاه نیست. در آزمون سرویس‌ها نیز یک هش‌کننده سریع جایگزین می‌شود.
+
+\textbf{نمونه دوم: تکرار بررسی مالکیت.} مسئولیت «کاربر فقط به داده‌های خود دسترسی دارد» در نسخه اولیه محل مشخصی
+نداشت و قطعه زیر با اندکی تفاوت در سه متد تکرار شده بود.
+
+\begin{codebefore}{نسخه اولیه — \lr{TodoListService.delete}}
+\begin{latin}
+\begin{verbatim}
+long userId = userService.requireUserId();
+TodoList list = lists.get(listId);
+if (list == null || !list.isOwnedBy(userId)) {
+    throw new DomainException("Item not found.");
+}
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+\begin{codeafter}{نسخه نهایی — \lr{OwnershipGuard} و استفاده از آن}
+\begin{latin}
+\begin{verbatim}
+public TodoList requireList(long listId) {          // OwnershipGuard
+    long userId = currentUser.requireId();
+    return lists.findById(listId)
+            .filter(list -> list.isOwnedBy(userId))
+            .orElseThrow(NotFoundException::new);
+}
+
+guard.requireList(listId);                          // TodoListService.delete
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+در نسخه اولیه، فراموش شدن یک نسخه از این بررسی هنگام تغییر قاعده دسترسی، می‌توانست داده کاربران را در معرض دید دیگران قرار
+دهد. در نسخه نهایی قاعده مالکیت برای همه عملیات مبتنی بر شناسه یک محل تعریف دارد.
+
+%%-----------------------------------------------------------------------------
+\subsect{۶-۲. اصل باز/بسته (\lr{OCP})}
+\textbf{تعریف.} ماژول باید برای گسترش باز و برای تغییر بسته باشد؛ یعنی رفتار جدید با افزودن کد جدید و بدون ویرایش کد
+موجود و آزموده‌شده پدید آید.
+
+\begin{codebefore}{نسخه اولیه — نقض \lr{OCP} در \lr{TaskService.edit}}
+\begin{latin}
+\begin{verbatim}
+public Task edit(long taskId, String newTitle, Priority newPriority,
+                 LocalDate newDeadline, boolean removeDeadline) {
+    ...
+    if (removeDeadline) {
+        deadline = null;
+    } else if (newDeadline != null) {
+        deadline = Deadline.of(newDeadline, LocalDate.now(clock));
+    } else {
+        deadline = task.getDeadline().orElse(null);
+    }
+    ...
+}
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+
+\textbf{دلیل نقض.}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item سرویس همه حالت‌های ممکن را می‌شناسد و میان آن‌ها انتخاب می‌کند. حالت جدیدی مانند «یک هفته تعویق» به پارامتر
+        جدید، شاخه جدید و تغییر همه فراخوان‌ها نیاز دارد.
+  \item امضای متد حالت متناقض را می‌پذیرد: فراخوان می‌تواند هم‌زمان تاریخ جدید بدهد و حذف مهلت را درخواست کند.
+\end{itemize}
+
+\begin{codeafter}{نسخه نهایی — رعایت \lr{OCP} با \lr{DeadlineChange}}
+\begin{latin}
+\begin{verbatim}
+public interface DeadlineChange {
+    Deadline applyTo(Deadline current, LocalDate today);
+
+    static DeadlineChange keep()   { return (current, today) -> current; }
+    static DeadlineChange remove() { return (current, today) -> null; }
+    static DeadlineChange setTo(LocalDate date) {
+        return (current, today) -> Deadline.of(date, today);
+    }
+}
+
+Deadline deadline = edit.deadline()                 // TaskService.edit
+        .applyTo(task.getDeadline().orElse(null), LocalDate.now(clock));
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+\textbf{دلیل رعایت.} سرویس فقط متد \code{applyTo} را می‌شناسد و هر حالت نتیجه خود را محاسبه می‌کند. افزودن حالت تعویق
+به معنای افزودن یک \code{DeadlineChange} جدید است و \code{TaskService} تغییر نمی‌کند. چون هر درخواست دقیقاً یک تغییر
+مهلت دارد، حالت متناقض نیز قابل بیان نیست.
+
+\textbf{نمونه دوم: منوها.} در نسخه اولیه متن گزینه‌ها و شاخه‌های \code{switch} در دو محل جدا نوشته شده بود و هر گزینه
+جدید به ویرایش هماهنگ هر دو نیاز داشت.
+
+\begin{codebefore}{نسخه اولیه — \lr{TodoCli}}
+\begin{latin}
+\begin{verbatim}
+out.println("9) Show overdue tasks");
+out.println("10) Log out");
+...
+switch (choice) {
+    case "9" -> showOverdue();
+    case "10" -> logout();
+    ...
+}
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+\begin{codeafter}{نسخه نهایی — \lr{TodoCli} و \lr{Menu}}
+\begin{latin}
+\begin{verbatim}
+this.userMenu = new Menu(console, List.of(
+        ...
+        new MenuOption("9", "Show overdue tasks", tasks::showOverdue),
+        new MenuOption("10", "Log out", account::logout),
+        ...));
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+کلاس \code{Menu} فهرست گزینه‌ها را نمایش می‌دهد و عملیات گزینه انتخاب‌شده را اجرا می‌کند، بدون آنکه از محتوای آن آگاه
+باشد. افزودن گزینه به این کلاس تغییری وارد نمی‌کند و فقط یک سطر به فهرست \code{TodoCli} اضافه می‌شود.
+
+\textbf{محدوده بسته بودن.} هیچ طرحی در برابر همه تغییرات بسته نیست. افزودن ویژگی جدیدی مانند «برچسب» به کار، مدل،
+سرویس و رابط کاربری را تغییر می‌دهد. انتزاع‌ها فقط برای تغییرهایی ساخته شده‌اند که نشانه آن‌ها در نسخه اولیه دیده شد.
+
+%%-----------------------------------------------------------------------------
+\subsect{۶-۳. اصل جایگزینی لیسکوف (\lr{LSP})}
+\textbf{تعریف.} هر پیاده‌سازی باید بتواند جایگزین نوع پایه خود شود، بدون آنکه درستی برنامه از بین برود. ملاک
+جایگزینی، رعایت قرارداد است و نه فقط یکسان بودن امضای متدها.
+
+\textbf{وضعیت نسخه اولیه.} در این نسخه سلسله‌مراتب وراثتی میان انواع ذخیره‌سازی وجود ندارد؛ بنابراین نقض مستقیم
+\en{LSP} نیز دیده نمی‌شود. مشکل در مرحله قبل از آن است: سرویس به رفتاری تکیه دارد که در هیچ قراردادی نیامده است و
+همین وابستگی، جایگزینی ذخیره‌سازی را ناممکن می‌کند.
+
+\begin{codebefore}{نسخه اولیه — وابستگی پنهان در \lr{TaskService.changeStatus}}
+\begin{latin}
+\begin{verbatim}
+public Task changeStatus(long taskId, TaskStatus newStatus) {
+    Task task = requireOwnedTask(taskId);   // the object inside the Map
+    task.changeStatus(newStatus);           // changes the stored data
+    return task;                            // nothing is ever saved
+}
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+
+این متد فقط به این دلیل درست کار می‌کند که \code{Map} خود شیء ذخیره‌شده را برمی‌گرداند. اگر ذخیره‌سازی فایل یا پایگاه
+داده جایگزین شود، هر خواندن شیء تازه‌ای می‌سازد و تغییر وضعیت، بدون هیچ خطایی، از بین می‌رود.
+
+\begin{codeafter}{نسخه نهایی — قرارداد صریح و پیاده‌سازی سازگار با آن}
+\begin{latin}
+\begin{verbatim}
+// TaskRepository: returned tasks are independent copies;
+// a change becomes visible to others only after save(Task).
+
+Task task = guard.requireTask(taskId);              // TaskService
+task.changeStatus(newStatus);
+tasks.save(task);
+return task;
+
+public void save(Task task) {                       // InMemoryTaskRepository
+    tasks.put(task.getId(), task.copy());
+}
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+\textbf{دلیل رعایت.}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item معنای هر نتیجه در قرارداد واسط آمده است: نتیجه خالی، ترتیب موارد، استقلال نسخه‌ها و خطای دسترسی.
+  \item سرویس فقط به همین قرارداد تکیه دارد؛ پس هر پیاده‌سازی سازگار با آن قابل جایگزینی است.
+  \item پیاده‌سازی درون‌حافظه‌ای نیز همان محدودیت‌های ذخیره‌سازی پایدار را رعایت می‌کند و خطای فراموشی \code{save} را
+        پنهان نمی‌کند.
+\end{itemize}
+
+\textbf{سنجش با آزمون.} قرارداد در یک کلاس آزمون انتزاعی نوشته شده است و هر پیاده‌سازی جدید باید همان آزمون‌ها را
+بگذراند.
+
+\begin{codeafter}{نسخه نهایی — آزمون قرارداد}
+\begin{latin}
+\begin{verbatim}
+public abstract class TaskRepositoryContractTest {
+    protected abstract TaskRepository createRepository();
+
+    @Test public void changesAreVisibleOnlyAfterSave() { ... }
+    @Test public void missingDataGivesAnEmptyResultAndNotAnException() { ... }
+    ...
+}
+public class InMemoryTaskRepositoryTest extends TaskRepositoryContractTest {
+    protected TaskRepository createRepository() {
+        return new InMemoryTaskRepository();
+    }
+}
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+با حذف آزمایشی کپی در \code{InMemoryTaskRepository}، آزمون \code{changesAreVisibleOnlyAfterSave} ناموفق شد؛ بنابراین
+نقض قرارداد پیش از رسیدن به سرویس‌ها آشکار می‌شود.
+
+%%-----------------------------------------------------------------------------
+\subsect{۶-۴. اصل تفکیک واسط (\lr{ISP})}
+\textbf{تعریف.} هیچ کلاسی نباید به متدهایی وابسته باشد که از آن‌ها استفاده نمی‌کند.
+
+\begin{codebefore}{نسخه اولیه — نقض \lr{ISP} در وابستگی به \lr{UserService}}
+\begin{latin}
+\begin{verbatim}
+public class TodoListService {
+    private final UserService userService;   // only requireUserId() is used
+    ...
+}
+
+// What UserService offers to TodoListService and TaskService:
+//   register(...)   login(...)   logout()   getCurrentUser()   requireUserId()
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+
+\textbf{دلیل نقض.}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item سرویس‌های فهرست و کار از پنج متد عمومی فقط یک متد را به کار می‌برند، اما به همه آن‌ها وابسته‌اند. تغییر امضای
+        \code{register} کامپایل مجدد این دو سرویس را نیز لازم می‌کند.
+  \item این سرویس‌ها می‌توانند کاربر را وارد یا خارج کنند، در حالی که چنین اختیاری جزء کار آن‌ها نیست.
+  \item آزمون سرویس فهرست به ساخت یک \code{UserService} کامل و ثبت‌نام واقعی نیاز دارد.
+\end{itemize}
+
+\begin{codeafter}{نسخه نهایی — رعایت \lr{ISP} با \lr{CurrentUser}}
+\begin{latin}
+\begin{verbatim}
+public interface CurrentUser {
+    long requireId();
+}
+
+public final class Session implements CurrentUser {
+    public void open(User signedInUser) { ... }     // used by AuthService
+    public void close() { ... }                     // used by AuthService
+    public long requireId() { ... }                 // seen by the others
+}
+
+public final class TodoListService {
+    private final CurrentUser currentUser;
+    ...
+}
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+\textbf{دلیل رعایت.} هر دو گروه از یک شیء \code{Session} استفاده می‌کنند، اما هر کدام فقط بخش موردنیاز خود را می‌بیند.
+سرویس‌های فهرست و کار تنها می‌توانند شناسه کاربر فعلی را بپرسند و به آغاز یا پایان نشست دسترسی ندارند.
+
+همین اصل در مخزن‌ها نیز رعایت شده است. به جای یک واسط عمومی با همه عملیات، سه واسط جداگانه تعریف شده و هر کدام فقط
+متدهای موردنیاز داستان‌ها را دارد. برای نمونه \code{UserRepository} متد حذف ندارد، زیرا هیچ داستانی حذف حساب را لازم
+نمی‌داند.
+
+%%-----------------------------------------------------------------------------
+\subsect{۶-۵. اصل وارونگی وابستگی (\lr{DIP})}
+\textbf{تعریف.} ماژول سطح بالا نباید به ماژول سطح پایین وابسته باشد؛ هر دو باید به انتزاع وابسته باشند. در این برنامه
+قواعد داستان‌ها سطح بالا، و شیوه ذخیره داده و الگوریتم هش سطح پایین به شمار می‌آیند.
+
+\begin{codebefore}{نسخه اولیه — نقض \lr{DIP} در \lr{TodoListService}}
+\begin{latin}
+\begin{verbatim}
+private final Map<Long, TodoList> lists;            // storage detail
+private final Map<Long, Task> tasks;                // storage detail
+private final UserService userService;              // concrete class
+
+for (Task task : tasks.values()) {                  // delete(...)
+    if (task.getListId() == listId) {
+        throw new DomainException("Only an empty list can be deleted. ...");
+    }
+}
+\end{verbatim}
+\end{latin}
+\end{codebefore}
+
+\textbf{دلیل نقض.}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item سازنده، دو \code{Map} مشترک را از بیرون می‌گیرد. این کار تزریق وابستگی است، اما چون نوع دریافت‌شده یک ساختار داده
+        مشخص است، وابستگی وارونه نشده است.
+  \item قاعده «فقط فهرست خالی حذف می‌شود» با پیمایش همه کارهای همه کاربران آمیخته است. جایگزینی ذخیره‌سازی به
+        بازنویسی هر سه سرویس نیاز دارد.
+  \item خرابی ذخیره‌سازی قابل شبیه‌سازی نیست و حالت «نبود داده» از «خطای دسترسی» تفکیک نمی‌شود.
+\end{itemize}
+
+\begin{codeafter}{نسخه نهایی — رعایت \lr{DIP} در \lr{TodoListService}}
+\begin{latin}
+\begin{verbatim}
+private final TodoListRepository lists;             // interface
+private final TaskRepository tasks;                 // interface
+private final CurrentUser currentUser;              // interface
+private final OwnershipGuard guard;
+
+if (!tasks.findByListId(listId).isEmpty()) {        // delete(...)
+    throw new DomainException("Only an empty list can be deleted. ...");
+}
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+انتخاب پیاده‌سازی‌ها فقط در \code{Main} انجام می‌شود:
+
+\begin{codeafter}{نسخه نهایی — اتصال اجزا در \lr{Main}}
+\begin{latin}
+\begin{verbatim}
+TodoListRepository lists = new InMemoryTodoListRepository();
+TaskRepository tasks = new InMemoryTaskRepository();
+Session session = new Session();
+OwnershipGuard guard = new OwnershipGuard(lists, tasks, session);
+TodoListService listService =
+        new TodoListService(lists, tasks, session, guard);
+\end{verbatim}
+\end{latin}
+\end{codeafter}
+
+\textbf{دلیل رعایت.}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item سرویس نیاز خود را با واسط بیان می‌کند و پیاده‌سازی درون‌حافظه‌ای به همان واسط وابسته است؛ جهت وابستگی نسبت به
+        نسخه اولیه وارونه شده است.
+  \item قاعده داستان ۶ بدون اشاره به ساختار داده و در یک شرط خوانا بیان شده است.
+  \item در آزمون، مخزنی که همیشه خطا می‌دهد جایگزین می‌شود تا تفکیک خطای دسترسی از نتیجه خالی بررسی شود.
+  \item \code{PasswordHasher} در بسته سرویس تعریف شده است و بسته \code{security} آن را پیاده‌سازی می‌کند؛ بنابراین
+        مالک قرارداد، مصرف‌کننده آن است.
+\end{itemize}
+\code{OwnershipGuard} و سرویس‌ها واسط جداگانه ندارند. هر کدام فقط یک پیاده‌سازی دارد و افزودن واسط در این مرحله پیچیدگی
+بی‌مورد (\en{Needless Complexity}) ایجاد می‌کرد.
+
+\clearpage
+\subsect{۶-۶. اثر بازطراحی بر هزینه تغییر}
+جدول زیر نشان می‌دهد چند تغییر محتمل در هر نسخه کدام کلاس‌ها را درگیر می‌کند.
+
+\begin{center}\footnotesize
+\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{R{0.25} L{0.3} L{0.37} L{0.08}}
+\toprule
+\textbf{تغییر} & \rl{\textbf{نسخه اولیه}} & \rl{\textbf{نسخه نهایی}} & \rl{\textbf{اصل}} \\
+\midrule
+تعویض الگوریتم هش & \code{UserService} & \code{new PasswordHasher class, Main} & \en{SRP} \\
+افزودن حالت تعویق مهلت & \code{TaskService, TodoCli} & \code{DeadlineChange, TaskCli} & \en{OCP} \\
+ذخیره داده در فایل & \code{UserService, TodoListService, TaskService, Main} & \code{new repository classes, Main} & \en{DIP, LSP} \\
+افزودن زمان انقضای نشست & \code{UserService} & \code{Session} & \en{SRP, ISP} \\
+تغییر قاعده مالکیت شناسه‌ها & \code{TodoListService, TaskService} & \code{OwnershipGuard} & \en{SRP} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+این بهبود هزینه‌ای نیز دارد: تعداد فایل‌های برنامه از ۱۸ به ۴۵ رسیده است. در مقابل، هر فایل کوتاه‌تر و مسئولیت آن
+مشخص‌تر است و بزرگ‌ترین کلاس رابط کاربری از ۲۶۳ خط به ۱۰۶ خط کاهش یافته است.
+
+%%=============================================================================
+\sect{۷. نمودارهای \lr{UML}}
+%%=============================================================================
+نمودارها مطابق کد نهایی رسم شده‌اند و نام، نوع و امضای اعضای کلاس‌ها با فایل‌های کامپایل‌شده تطبیق داده شده
+است. رنگ زرد، آبی، سبز و بنفش به ترتیب کلاس، واسط، \en{record} و نوع شمارشی را نشان می‌دهد. متدهای کمکی
+خصوصی و متدهایی که از واسط پیاده‌سازی شده‌اند برای خوانایی حذف شده‌اند.
+
+\subsect{۷-۱. نمودار کلاس: مدل}
+شکل \ref{fig:cmodel} ساختار بسته \code{model} را در کد نهایی نشان می‌دهد.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item موجودیت‌ها و روابط با مدل دامنه (شکل \ref{fig:domain}) یکسان‌اند. ارتباط میان موجودیت‌ها در کد با
+        شناسه (\code{ownerId} و \code{listId}) نگه‌داری می‌شود و پیمایش آن از طریق مخزن انجام می‌گیرد.
+  \item اشیای مقداری با \en{record} پیاده‌سازی شده‌اند. \code{Deadline} کلاسی با سازنده خصوصی است تا ساخت آن
+        فقط از متد \code{of} و پس از بررسی تاریخ ممکن باشد.
+  \item سه عنصر نسبت به مدل دامنه افزوده شده است: \code{Task.copy} برای استقلال نسخه‌ها در مخزن،
+        \code{DeadlineChange} برای تغییر مهلت و \code{TextRules} برای قاعده مشترک طول متن.
+\end{itemize}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{figures/class-model}
+\caption{نمودار کلاس — نمای ۱: مدل}\label{fig:cmodel}
+\end{figure}
+
+\clearpage
+\subsect{۷-۲. نمودار کلاس: حساب کاربری}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/class-services-account}
+\caption{نمودار کلاس — نمای ۲: حساب کاربری و نشست}\label{fig:cacc}
+\end{figure}
+\code{AuthService} داستان‌های ۱ تا ۳ را اجرا می‌کند و سه وابستگی دارد که همگی از سازنده دریافت می‌شوند.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \code{UserRepository} و \code{PasswordHasher} واسط‌اند و پیاده‌سازی آن‌ها در بسته‌های دیگر قرار دارد.
+        جهت پیکان تحقق (\en{Realization}) از پیاده‌سازی به واسط، وارونگی وابستگی را نشان می‌دهد.
+  \item \code{Session} وضعیت ورود را نگه می‌دارد. فقط \code{AuthService} به متدهای \code{open} و
+        \code{close} آن دسترسی دارد؛ سایر سرویس‌ها آن را با نوع \code{CurrentUser} می‌شناسند.
+\end{itemize}
+
+\clearpage
+\subsect{۷-۳. نمودار کلاس: فهرست‌ها و کارها}
+شکل \ref{fig:clists} سرویس‌های داستان‌های ۴ تا ۱۲ و وابستگی آن‌ها به داده‌ها را نشان می‌دهد.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item همه وابستگی‌های خارج‌شده از بسته \code{service} به واسط می‌رسند و هیچ سرویسی به بسته
+        \code{repository.memory} وابسته نیست.
+  \item \code{OwnershipGuard} مورد درخواست‌شده را می‌یابد و مالکیت آن را بررسی می‌کند. در صورت نبود مورد یا
+        تعلق آن به کاربر دیگر، \code{NotFoundException} پرتاب می‌شود.
+  \item \code{TodoListService} برای ایجاد و مشاهده فهرست‌ها به \code{CurrentUser} نیز نیاز دارد، زیرا ورودی
+        این عملیات شناسه کاربر است.
+  \item \code{OverdueTaskService} جدا از \code{TaskService} تعریف شده است، زیرا روی همه فهرست‌های کاربر عمل
+        می‌کند و قواعد انتخاب و ترتیب خود را دارد.
+  \item \code{Clock} از بیرون تزریق می‌شود تا رفتارهای وابسته به تاریخ در آزمون قابل کنترل باشند.
+\end{itemize}
+
+\subsect{۷-۴. نمودار کلاس: رابط خط فرمان}
+شکل \ref{fig:ccli} ساختار رابط کاربری و راه‌اندازی را نشان می‌دهد.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \code{Main} اشیا را می‌سازد و \code{TodoCli} را اجرا می‌کند. \code{TodoCli} بر اساس وضعیت ورود یکی از
+        دو منوی مهمان و کاربر را نمایش می‌دهد و خطاها را به پیام تبدیل می‌کند.
+  \item هر \code{Menu} از چند \code{MenuOption} شامل کلید، برچسب و عملیات تشکیل شده است.
+  \item \code{AccountCli}، \code{ListCli} و \code{TaskCli} صفحه‌های مربوط به خود را اداره می‌کنند و فقط به سرویس
+        متناظر وابسته‌اند. \code{Console} خواندن، نوشتن و بررسی شکل ورودی را بر عهده دارد.
+  \item \code{ListSummary}، \code{OverdueTask} و \code{TaskEdit} داده‌های مبادله‌شده میان رابط کاربری و
+        سرویس‌ها هستند.
+\end{itemize}
+
+\widefigure{class-services-lists}{14.6cm}{نمودار کلاس — نمای ۳: فهرست‌ها، کارها و مخزن‌ها\label{fig:clists}}
+\widefigure{class-cli}{15cm}{نمودار کلاس — نمای ۴: رابط خط فرمان و راه‌اندازی\label{fig:ccli}}
+
+\subsect{۷-۵. نمودار کلاس: خطاها}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/class-exceptions}
+\caption{نمودار کلاس — نمای ۵: سلسله‌مراتب خطاها}\label{fig:cexc}
+\end{figure}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \code{DomainException} رد درخواست بر اساس یک قاعده را نشان می‌دهد و پیام آن برای کاربر نمایش داده
+        می‌شود. \code{NotFoundException} و \code{NotLoggedInException} حالت‌های خاص آن‌اند.
+  \item \code{DataAccessException} از این سلسله‌مراتب جداست تا خرابی ذخیره‌سازی به عنوان درخواست نامعتبر
+        گزارش نشود.
+  \item \code{InputException} به شکل ورودی مربوط است و فقط در بسته \code{cli} کاربرد دارد.
+        پایان ورودی با \code{EndOfInputException} اعلام می‌شود.
+\end{itemize}
+
+\clearpage
+\subsect{۷-۶. نمودار شیء}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/object-snapshot}
+\caption{نمودار شیء — وضعیت سامانه در ۱۰ ژانویه ۲۰۲۷ پس از ورود کاربر \lr{kimia}}\label{fig:obj}
+\end{figure}
+این نمودار وضعیت سامانه را در یک لحظه مشخص نشان می‌دهد. پیوندها نمونه‌هایی از روابط نمودار کلاس‌اند و با
+تعدد آن‌ها سازگارند: هر کار به یک فهرست و هر فهرست به یک کاربر متصل است.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item فهرست‌های ۱ و ۳ هم‌نام‌اند، اما مالکان متفاوتی دارند؛ قاعده یکتایی داستان ۴ برقرار است.
+  \item نشست به \code{kimia} متصل است؛ بنابراین فهرست ۳ برای کاربر فعلی یافت‌نشدنی است.
+  \item کار ۱ انجام‌نشده و مهلت آن روز گذشته است؛ این کار در گزارش داستان ۱۲ نمایش داده می‌شود.
+  \item فهرست ۱ دو کار دارد، اما تعداد کارهای باقی‌مانده آن یک است، زیرا کار ۲ انجام شده است.
+  \item فهرست ۲ خالی است و تنها فهرست قابل حذف این کاربر به شمار می‌آید.
+\end{itemize}
+
+\clearpage
+\subsect{۷-۷. نمودار فعالیت: ویرایش کار}
+شکل \ref{fig:actedit} جریان داستان ۹ را در چهار ستون \code{cli}، \code{service}، \code{model} و
+\code{repository} نشان می‌دهد. درخواست به ترتیب از چهار شرط عبور می‌کند:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{شکل ورودی:} شناسه عددی، اولویت مجاز و تاریخ خوانا؛ در \code{cli} بررسی می‌شود.
+  \item \textbf{مالکیت:} وجود کار و تعلق آن به کاربر فعلی؛ در سرویس بررسی می‌شود.
+  \item \textbf{وضعیت:} انجام‌نشده بودن کار؛ در مدل بررسی می‌شود.
+  \item \textbf{اعتبار مقادیر:} طول عنوان و تاریخ مهلت؛ هنگام ساخت اشیای مقداری بررسی می‌شود.
+\end{itemize}
+تغییر داده فقط در دو فعالیت «جایگزینی مقادیر» و «ذخیره کار» رخ می‌دهد که هر دو پس از آخرین شرط قرار دارند.
+در نتیجه، رد درخواست در هر مرحله داده‌ها را بدون تغییر می‌گذارد. گره‌های ادغام (\en{Merge}) مسیرهای
+جایگزین را به بازگشت به منو می‌رسانند.
+
+\subsect{۷-۸. نمودار فعالیت: حذف کار}
+شکل \ref{fig:actdel} جریان داستان ۱۱ را نشان می‌دهد. ستون کاربر به این دلیل افزوده شده است که ادامه جریان
+به پاسخ او وابسته است.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item وجود و مالکیت کار پیش از درخواست تأیید بررسی می‌شود؛ بنابراین پرسش تأیید عنوان کار را نمایش می‌دهد
+        و برای شناسه نامعتبر پرسشی مطرح نمی‌شود.
+  \item فقط پاسخ \code{y} یا \code{yes} تأیید به شمار می‌آید و هر پاسخ دیگری انصراف است.
+  \item سرویس در زمان حذف، مالکیت را دوباره بررسی می‌کند تا درستی متد \code{delete} به رفتار رابط کاربری
+        وابسته نباشد.
+\end{itemize}
+
+\widefigure{activity-edit-task}{15cm}{نمودار فعالیت — ویرایش کار\label{fig:actedit}}
+\widefigure{activity-delete-task}{15cm}{نمودار فعالیت — حذف کار\label{fig:actdel}}
+
+\subsect{۷-۹. نمودار کامپوننت}
+شکل \ref{fig:comp} کامپوننت‌های برنامه و واسط‌های میان آن‌ها را نشان می‌دهد. دایره نشان‌دهنده خدمت ارائه‌شده
+و نیم‌دایره نشان‌دهنده خدمت موردنیاز است.
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \code{cli} چهار خدمت \code{service} را مصرف می‌کند و هیچ ارتباط مستقیمی با ذخیره‌سازی ندارد.
+  \item \code{service} به سه قرارداد مخزن و \code{PasswordHasher} نیاز دارد که \code{repository.memory} و
+        \code{security} آن‌ها را تأمین می‌کنند.
+  \item هر کامپوننتی که همان قراردادها را تأمین کند، بدون تغییر \code{service} قابل جایگزینی است.
+  \item \code{app} همه کامپوننت‌ها را می‌سازد و به هم متصل می‌کند.
+\end{itemize}
+
+\subsect{۷-۱۰. نمودار استقرار}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/deployment}
+\caption{نمودار استقرار}\label{fig:dep}
+\end{figure}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item کل سامانه روی یک رایانه شخصی با محیط اجرای جاوا ۱۷ یا بالاتر مستقر می‌شود و به شبکه یا پایگاه داده
+        نیاز ندارد.
+  \item \code{todo-list-cli.jar} تنها مصنوع قابل اجراست و همه کامپوننت‌های شکل \ref{fig:comp} را در بر دارد.
+        لایه‌ها تقسیم‌بندی کد هستند و همگی در یک فرایند اجرا می‌شوند.
+  \item کاربر از طریق ورودی و خروجی استاندارد ترمینال با برنامه ارتباط دارد.
+  \item داده‌ها در حافظه همین فرایند قرار دارند و با پایان برنامه از بین می‌روند.
+\end{itemize}
+
+\widefigure{component}{9cm}{نمودار کامپوننت\label{fig:comp}}
+
+\subsect{۷-۱۱. نمودار توالی (بخش امتیازی)}
+شکل \ref{fig:seq} پیام‌های مبادله‌شده برای تغییر وضعیت یک کار به انجام‌شده (داستان ۱۰) را به ترتیب
+فراخوانی‌های کد نشان می‌دهد.
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+  \item \code{TaskCli} شناسه کار و وضعیت مقصد را به \code{TaskService} تحویل می‌دهد.
+  \item \code{OwnershipGuard} کار را از \code{TaskRepository} دریافت می‌کند. قاب \code{opt} نشان می‌دهد که
+        فهرست فقط در صورت وجود کار خوانده می‌شود تا مالک آن مشخص شود.
+  \item در شاخه نخست قاب \code{alt} بیرونی، نبود کار یا تعلق آن به کاربر دیگر به \code{NotFoundException}
+        می‌انجامد.
+  \item در شاخه دوم، \code{Task} درخواست تغییر وضعیت را ارزیابی می‌کند. وضعیت تکراری با
+        \code{DomainException} رد می‌شود و \code{save} فراخوانی نمی‌شود.
+  \item در حالت موفق، تغییر ابتدا روی نسخه مستقل کار اعمال و سپس با \code{save} ثبت می‌شود.
+\end{enumerate}
+تعداد کارهای باقی‌مانده ذخیره نمی‌شود و در هر بار مشاهده فهرست‌ها محاسبه می‌گردد؛ از این رو پیامی برای
+به‌روزرسانی آن وجود ندارد. برای خوانایی، بررسی ورود کاربر به صورت یادداشت آمده است. تبدیل خطا به پیام نیز در
+کد بر عهده \code{TodoCli} است که حلقه اصلی رابط کاربری را اجرا می‌کند.
+
+\widefigure{sequence-change-status}{15.4cm}{نمودار توالی — تغییر وضعیت کار\label{fig:seq}}
+
+%%=============================================================================
+\sect{۸. بررسی رفتار پیش و پس از بازطراحی}
+%%=============================================================================
+برای هر داستان یک سناریوی ورودی شامل مسیر اصلی و مسیرهای جایگزین تهیه شد. خروجی کامل برنامه برای این
+سناریوها از نسخه اولیه ضبط و با خروجی نسخه نهایی مقایسه شد. ساعت برنامه در سناریوها کنترل‌شده است تا گذشت
+زمان و کارهای عقب‌افتاده نیز قابل بررسی باشند.
+
+{\footnotesize
+\linespread{1.15}\selectfont
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{R{0.14} L{0.265} L{0.265} R{0.24} R{0.09}}
+\toprule
+\textbf{داستان} & \rl{\textbf{نسخه اولیه}} & \rl{\textbf{نسخه نهایی}} & \textbf{حالت‌های بررسی‌شده} & \textbf{خروجی} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+۱. ثبت‌نام & \code{UserService.register} & \code{AuthService.register} & نام دارای فاصله، نام تکراری، مقدار خالی، رمز ۷ و ۸ نویسه‌ای & یکسان \\
+۲. ورود & \code{UserService.login} & \code{AuthService.login} & کاربر ناموجود، رمز نادرست، نام خالی & یکسان \\
+۳. خروج & \code{UserService.logout} & \code{AuthService.logout} & نبود دسترسی پس از خروج، حفظ داده‌ها & یکسان \\
+۴. ایجاد فهرست & \code{TodoListService.create} & \code{TodoListService.create} & نام ۴۰ و ۴۱ نویسه‌ای، خالی، تکراری، هم‌نام نزد کاربر دیگر & یکسان \\
+۵. مشاهده فهرست‌ها & \code{getLists,} \newline \code{countPending} & \code{getSummaries} & نبود فهرست، فهرست خالی، تغییر تعداد پس از انجام کار & یکسان \\
+۶. حذف فهرست & \code{TodoListService.delete} & \code{TodoListService.delete} & فهرست خالی، دارای کار انجام‌شده، شناسه ناموجود & یکسان \\
+۷. افزودن کار & \code{TaskService.add} & \code{TaskService.add} & مهلت امروز، گذشته و ناممکن، عنوان ۸۰ و ۸۱ نویسه‌ای & یکسان \\
+۸. مشاهده کارها & \code{TaskService.getTasks} & \code{TaskService.getTasks} & فهرست خالی، کار بدون مهلت، هر دو وضعیت & یکسان \\
+۹. ویرایش کار & \code{TaskService.edit} & \code{TaskService.edit,} \newline \code{DeadlineChange} & تغییر یک یا چند مقدار، حذف مهلت، مقدار نامعتبر، کار انجام‌شده & یکسان \\
+۱۰. تغییر وضعیت & \code{TaskService} \newline \code{.changeStatus} & \code{TaskService} \newline \code{.changeStatus} & هر دو جهت، وضعیت تکراری، تعداد باقی‌مانده & یکسان \\
+۱۱. حذف کار & \code{TaskService.delete} & \code{TaskService.delete} & تأیید، انصراف، کار انجام‌شده & یکسان \\
+۱۲. عقب‌افتاده‌ها & \code{TaskService} \newline \code{.getOverdueTasks} & \code{OverdueTaskService} \newline \code{.getOverdueTasks} & مهلت امروز، مهلت برابر، کار انجام‌شده & یکسان \\
+مشترک & — & — & دسترسی به داده کاربر دیگر، پایان ناگهانی ورودی & یکسان \\
+\end{longtable}}
+
+این ۱۴ سناریو ۱۷۶ انتخاب از منو را شامل می‌شوند که ۴۱ مورد آن‌ها به پیام خطا می‌انجامد. نمونه زیر بخشی از
+خروجی داستان ۱۲ در تاریخ ۱۳ ژانویه است. دو کار با مهلت برابر به ترتیب شناسه آمده‌اند و کاری که مهلت آن همان
+روز است نمایش داده نشده است.
+
+\begin{latin}\scriptsize
+\begin{verbatim}
+#2 | Same day B | priority: Medium | deadline: 2027-01-11 | status: Pending | list: Home
+#3 | Same day C | priority: High | deadline: 2027-01-11 | status: Pending | list: Work
+#1 | Later | priority: Low | deadline: 2027-01-12 | status: Pending | list: Work
+\end{verbatim}
+\end{latin}
+
+\subsect{۸-۱. آزمون‌ها}
+\begin{verdict}
+نسخه نهایی ۳۵ آزمون دارد که همگی موفق‌اند: ۱۴ آزمون رفتار، آزمون‌های مدل و سرویس، آزمون قرارداد سه مخزن،
+آزمون جهت وابستگی لایه‌ها و آزمون خرابی ذخیره‌سازی.
+\end{verdict}
+برای سنجش توان آزمون‌ها، پنج خطای عمدی به‌طور جداگانه در کد وارد شد، از جمله وابستگی \code{cli} به مخزن، حذف
+شرط مالکیت و جابه‌جایی یک‌روزه مرز مهلت. هر خطا دست‌کم یک آزمون را ناموفق کرد. تنها رفتار افزوده‌شده در نسخه
+نهایی، نمایش پیام خطای سیستم هنگام دریافت \code{DataAccessException} است که در نسخه اولیه وجود نداشت.
+
+%%=============================================================================
+\sect{۹. تصمیم‌های طراحی و محدودیت‌ها}
+%%=============================================================================
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{R{0.38} R{0.62}}
+\toprule
+\textbf{تصمیم} & \textbf{دلیل} \\
+\midrule
+پیام‌های برنامه به انگلیسی & نمایش متن راست‌به‌چپ در همه ترمینال‌ها درست نیست. معادل‌ها: «مورد یافت نشد»
+  \en{Item not found.}، «بدون مهلت» \en{No deadline}، «انجام‌نشده» \en{Pending} \\
+حساسیت نام‌ها به بزرگی و کوچکی حروف & صورت مسئله فقط حذف فاصله‌های ابتدا و انتها را خواسته است \\
+حفظ فاصله‌های رمز عبور & فاصله می‌تواند بخشی از رمز باشد \\
+سنجش طول با \code{codePointCount} & شمارش درست نویسه‌هایی که در جاوا دو \code{char} دارند \\
+حفظ مهلت گذشته در ویرایش سایر مقادیر & قواعد داستان ۷ برای مقادیر جدید برقرار است \\
+محاسبه تعداد کارهای باقی‌مانده در هر درخواست & جلوگیری از ناسازگاری مقدار ذخیره‌شده با داده‌ها \\
+\en{PBKDF2} با ۲۱۰ هزار تکرار و نمک تصادفی & موجود در \en{JDK}؛ رمزهای یکسان هش متفاوت دارند \\
+واسط‌های مخزن در بسته مستقل & استفاده مشترک چند سرویس از یک مخزن \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{محدودیت‌ها}
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item داده‌ها پس از پایان برنامه حفظ نمی‌شوند.
+  \item رمز عبور هنگام ورود در ترمینال نمایش داده می‌شود.
+  \item مخزن‌های درون‌حافظه‌ای برای دسترسی هم‌زمان چند رشته طراحی نشده‌اند.
+\end{itemize}
+
+%%=============================================================================
+\sect{۱۰. مدیریت نسخه}
+%%=============================================================================
+مخزن پروژه در \en{GitHub} قرار دارد. شاخه \code{develop} از \code{main} و شاخه هر مرحله از \code{develop}
+ساخته می‌شود. هر شاخه با یک \en{Pull Request} در \code{develop} ادغام و نسخه نهایی به \code{main} منتقل
+می‌شود.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{0.44} R{0.56}}
+\toprule
+\rl{\textbf{شاخه}} & \textbf{محتوا} \\
+\midrule
+\code{docs/domain-design} & داستان‌های دامنه و مدل دامنه \\
+\code{feature/initial-version} & نسخه اولیه و ثبت رفتار آن (\code{v0.1.0}) \\
+\code{refactor/layered-architecture} & معماری لایه‌ای، مخزن‌ها و آزمون‌ها \\
+\code{docs/uml-diagrams} & نمودارهای \en{UML} \\
+\code{docs/delivery} & راهنمای اجرا و گزارش (\code{v1.0.0}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+پیام‌های \en{Commit} از قالب \code{<type>: <short summary>} پیروی می‌کنند. ادغام‌ها با \en{merge commit}
+انجام می‌شوند تا تاریخچه هر مرحله حفظ شود. نمونه پیام‌ها:
+\begin{latin}
+\begin{verbatim}
+init: add project skeleton
+docs: draw domain stories for user accounts
+feat: add registration, login and logout
+test: record behavior of every user story
+refactor: define repository contracts
+refactor: move ownership checks to OwnershipGuard
+docs: add sequence diagram for changing task status
+\end{verbatim}
+\end{latin}
+روش اجرا و ساختار پوشه‌ها در \code{README.md} و فایل‌های اصلی نمودارها در \code{docs/diagrams} قرار دارند.
+
+\end{document}
